@@ -1,0 +1,27 @@
+;Motor KNSB Teiu I360-E rev. 10 (cano 50 x 3 x 320) - caso provavel - 26/12/2026
+;Simulado, ainda sem queima estatica. Trocar pela curva medida.
+;Com partida de 80 ms, apagamento gradual e pressao de Campo Mourao (945 hPa).
+Teiu-I360EG10 55.0 367 P 0.5353 1.1853 Teiu
+   0.003 18.93
+   0.006 51.98
+   0.009 79.33
+   0.015 106.63
+   0.028 161.70
+   0.061 327.21
+   0.066 339.91
+   0.073 346.10
+   0.289 364.08
+   0.505 374.94
+   0.721 378.70
+   0.937 375.37
+   1.153 364.94
+   1.369 347.40
+   1.584 322.72
+   1.607 315.46
+   1.632 297.74
+   1.653 268.24
+   1.678 217.87
+   1.731 79.00
+   1.766 4.16
+   1.770 0.00
+;

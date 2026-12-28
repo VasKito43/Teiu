@@ -1,0 +1,6 @@
+Scripts da base de lançamento rev. 1
+base.py             fonte das medidas. A variável de ambiente VERSAO escolhe: A (trilho inteiro) ou B (emendado)
+run1.py N           gera a folha N na pasta out/ (crie a pasta antes);  f1.py a f7.py são as folhas
+regua.py            régua do ângulo em tamanho real
+confere_garra.py    contas da garra;  garra3d.py  modelo 3D (cadquery);  rend.py  imagens (vtk)
+botao_stl.py        primeiro botão para canal 8, já trocado pelo D5

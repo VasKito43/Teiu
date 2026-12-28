@@ -1,0 +1,59 @@
+Foguete Teiú - recuperação com mola (rev. 3, 20/12/2026)
+Base: estrutura rev. 1.1 (20/12/2026), que já inclui a recuperação rev. 2.
+Estações x em mm da ponta da coifa.
+
+O QUE MUDOU NA REV. 3
+  1. Mola comprada pronta (pedido de 19/12/2026: não depender de fazer uma).
+     AliExpress, Ustinian-xhb Store, sob encomenda, 2 peças: aço mola 65Mn, arame 3,5, Dext 62, L0 150,
+     7 espiras no total (5 ativas), pontas fechadas e retificadas.
+     A de estoque do anúncio (3,5 x 60 x 150) tem 13 espiras (12,5 ativas): k 0,66 N/mm, sólida com 45,5 mm,
+     só 66 N e 3,3 J armada a 50 mm. Não serve.
+     O Ø62 foi escolhido em vez do Ø60 porque as borboletas + contraporcas M5 (r 22) chegam a r 26,6 no canto do
+     sextavado: com Ø60 (interno 53, r 26,5) encostariam; com Ø62 (interno 55, r 27,5) sobram 0,9 mm.
+  2. Armada com 40 mm, como na rev. 2: pistão, pinos de armar (x 560), furos do tubo e tampa não mudam.
+     Só o pistão solto vai mais longe: para em x 440 (era 450).
+  3. Garras do pistão e do assento refeitas para o Ø62: parede em r 32,25, lábio em r 29,75
+     (eram 33,0 e 30,5). Assento continua ø74,5 / ø56 (a espira, r 27,5-31, apoia 3 dos 3,5 mm).
+  4. Geometria da estrutura rev. 1 passada para o desenho da recuperação: antepara da coifa em 2 discos de
+     compensado naval 6 mm (x 278-290, 4 M4x20), espiga 48 (28 no tubo), tampa da baia em 2 discos de compensado
+     (ø74,8 / ø70,6), luva 600-756, assento com 3 parafusos 3,5 x 10 (o de 16 rompe o disco de baixo).
+
+MOLA (aço mola 65Mn, G = 78,5 GPa)
+  d 3,5 | D 58,5 (De 62,0, Di 55,0) | C = D/d 16,7 | Kw 1,085
+  espiras ativas 5, totais 7 (pontas fechadas e retificadas)
+  k = G d^4 / (8 D^3 n) = 1,47 N/mm (calculada; pedir ao vendedor ~1,5 N/mm)
+  L0 150 | armada 40 | curso 110 | sólida 24,5
+  F armada 162 N | tensão 610 MPa (39% de Sut ~1570, estimado) | no sólido 185 N, 696 MPa (44%)
+  energia armada 0,5 k s^2 = 8,9 J | passo 28,6 | arame 1286 mm | massa ~97 g | L0/D 2,56 (estável)
+  Aceitar na chegada: L0 150 ± 3, De ≤ 63, interno ≥ 54, força a 40 mm entre 130 N (7 J) e 195 N (servo com FS 1,5).
+Separação: coifa + pacote 1,16 kg contra corpo 2,01 kg (massa reduzida 0,73 kg):
+  v = raiz(2E/mu) = 4,9 m/s sem perdas; ~4 m/s com perdas.
+
+ESTAÇÕES (rev. 3)
+  servo 219,2-256 | nervuras 236-246 | trava x 262 (0° e 180°) | espiga 230-278 | antepara da coifa 278-290 (2 x 6)
+  grampo U da coifa 290-320 | pacote 294-565 | pistão armado: fundo 547-550, saia até 580 | pistão livre: fundo em 440
+  assento 590-594 | tampa 594-606 | pinos de armar x 560 | furo de ventilação x 445
+  baia de eletrônica 606-756 | luva 600-756 | anel de empuxo 756-774
+
+TRAVA (servo MG996R, 9,4 kg·cm a 4,8 V) - sem mudança de geometria
+  carga: 162 N da mola + ~10 N de inércia = 172 N nos 2 pinos
+  atrito 0,3 -> torque 5,3 kg·cm; FS 1,8 com o MG996R a 4,8 V
+
+AMARRAÇÃO DA COIFA
+  grampo U M5 inox -> antepara de compensado 2 x 6 -> 4 M4x20 em insertos de latão na espiga -> espiga colada na coifa.
+  Confirmar no teste em solo de 30 kg (folha 4).
+
+MASSAS (g)
+  rev. 3 contra a rev. 2: mola 7,5; assento -1,5 -> 6,0
+
+OPENROCKET 24.12 (Teiu-recuperacao-rev3.ork = Teiu-estrutura-rev1.1.ork com a mola e o assento novos)
+  sem motor 2,388 kg, CG 538 | lançamento 3,783 kg, CG 699 | fim da queima 3,215 kg, CG 650 | CP 900 (M 0,3)
+  estabilidade 2,62 cal (lançamento) / 3,25 cal (fim da queima)   [estrutura rev. 1.1 sem a troca: 2,61 / 3,24, apogeu 1.081 m]
+  simulações (trilho a 5°, rajadas aleatórias de 10%: o caso conservador varia ~±15 m entre rodadas)
+    A nominal, trilho 2 m:     apogeu 1.077 m em 14,8 s | trilho 19,9 m/s | abertura 19,8 m/s | pouso 214 s, deriva 97 m | estab. mín. 2,39
+    A conservador, trilho 2 m: apogeu   890 m em 13,7 s | trilho 18,8 m/s | abertura 24,1 m/s | pouso 178 s, deriva 457 m | estab. mín. 1,97
+    B nominal (drogue + principal a 200 m): apogeu 1.076 m | drogue 23,5 m/s | principal abre a 23,5 m/s | pouso 90 s, deriva 197 m | estab. mín. 2,36
+    B conservador:             apogeu   894 m | principal abre a 23,9 m/s | pouso 81 s, deriva 63 m | estab. mín. 2,04
+    A nominal, trilho 4 m:     apogeu 1.081 m | saída do trilho 28,4 m/s
+    A conservador, trilho 4 m: apogeu   896 m | saída do trilho 26,8 m/s
+  descida vertical sob o principal: 5,3 m/s (config. A), 5,2 m/s (config. B); sob o drogue 23,6 m/s.

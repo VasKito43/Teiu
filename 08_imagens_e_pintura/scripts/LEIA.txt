@@ -1,0 +1,9 @@
+Pintura do Teiú (Python 3; skia-python, scipy, shapely e Pillow; para as imagens 3D também bpy, o Blender em Python)
+artes6.py             python3 artes6.py 6  -> tubo_6.png, aleta_6.png e p_6.png na pasta atual. 1 a 5 são as opções; 6 é a atual
+lib6.py               ferramentas de desenho no tubo aberto; lê as medidas de 01_estrutura/scripts/py/teiu.py e as logos de ../logos
+cabeca4.png, .json    cabeça do teiú, tirada de uma foto do Portal das Missões (pedir autorização antes de usar)
+estudio6.py           python3 estudio6.py -- ver=6 giro=0 out=s6_f.png  -> foguete sozinho, fundo transparente (rodar na pasta das texturas)
+cena6.py              python3 cena6.py -- ver=6 vista=inteiro caz=4 esc=.85 am=32 out=base.png  -> foguete na base de lançamento, uns 3 minutos
+foguete6.py           modelo 3D do foguete, usado pelos dois de cima; lê também 03_base_de_lancamento/scripts/base.py
+folha_tres_vistas.py  junta s6_f.png, s6_e.png e s6_d.png numa folha; precisa da fonte Inter
+No Linux, o skia pede as bibliotecas libEGL e libGL.

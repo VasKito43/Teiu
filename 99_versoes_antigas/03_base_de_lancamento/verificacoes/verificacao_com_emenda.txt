@@ -1,0 +1,35 @@
+BASE DE LANCAMENTO DO TEIU - com emenda (2 x 2 m) - rev. 0 - 22/12/2026 - verificacoes
+MASSAS (kg): Trilho 5.97, 4 pés 9.69, Mastro 2.12, 2 escoras 5.37, Chapa central 2.94, 2 orelhas 1.07, Garra 0.45, Cantoneiras 1.45, Defletor 5.64, Parafusos e porcas 1.85, 2 chapas da emenda 0.95
+  total 37.5 kg
+GEOMETRIA
+  mastro 889; pe 1015; escora 2000 (pinos 1970); barra 40x40x2 usada 4949
+  70 graus: garra em s 1494; bocal ao defletor 587 mm (18.9 D), bate em x -448 (chapa de -20 a -505)
+  75 graus: garra em s 1446; bocal ao defletor 487 mm (15.7 D), bate em x -343 (chapa de -20 a -505)
+  80 graus: garra em s 1404; bocal ao defletor 409 mm (13.2 D), bate em x -256 (chapa de -20 a -505)
+  85 graus: garra em s 1367; bocal ao defletor 347 mm (11.2 D), bate em x -182 (chapa de -20 a -505)
+  90 graus: garra em s 1335; bocal ao defletor 296 mm (9.6 D), bate em x -118 (chapa de -20 a -505)
+  topo do trilho a 85: z 4543; chaves da eletronica (x 700): z 1039
+  folga das aletas ao passar (mm): trilho 14.7, orelha 12.8, cabeca M8 da orelha 14.2, garra 14.7, porca da garra 14.7
+  folga das aletas na emenda: chapa 13.1, cabeca M8 14.1; garra vai no maximo ate s 1534, chapa comeca em 1850
+  escora a 70: ponta de cima fica 21.9 atras do trilho; a ponta da aleta passa 11.1 atras (folga 9.6)
+  escora a 85: ponta de cima fica 22.7 atras do trilho; a ponta da aleta passa 11.1 atras (folga 10.3)
+  escora a 90: ponta de cima fica 23.0 atras do trilho; a ponta da aleta passa 11.1 atras (folga 10.7)
+  giro da dobradica: canto do mastro chega a 32.0 da linha do pivo; trilho a 35 (folga 3.0)
+VENTO, sem estaca (trilho a 70 graus, sem foguete ajudando)
+  8.3 m/s: tombamento 38 N.m, estabilizante 218 N.m, folga 5.7
+  10.0 m/s: tombamento 55 N.m, estabilizante 218 N.m, folga 3.9
+  15.0 m/s: tombamento 124 N.m, estabilizante 218 N.m, folga 1.8
+FOGUETE PRESO NO TRILHO (2 x empuxo de pico)
+  70 graus: estaca da frente 233 N cada; arrancamento total 409 N
+  85 graus: estaca da frente 171 N cada; arrancamento total 458 N
+FLEXAO da ponta a 70: peso 3.9 + foguete 10.5 + vento 10 m/s 3.6 mm (balanco 2.51 m)
+FLEXAO da ponta a 85: peso 1.2 + foguete 3.1 + vento 10 m/s 4.4 mm (balanco 2.63 m)
+EMENDA: momento segurando so pela ponta com o foguete no meio 56 N.m; em pe a 70 graus com vento de 10 m/s e foguete na ponta 44 N.m
+  1x: 56 N.m; 312 N por parafuso; aperto de 12 N.m segura 1125 N por atrito (folga 3.6); chapas 27 MPa
+  2x (tranco): 112 N.m; 624 N por parafuso; aperto de 12 N.m segura 1125 N por atrito (folga 1.8); chapas 54 MPa
+  rigidez das 2 chapas 6.8 contra 6.3 kN.m2 do trilho; se escorregar 0,2 mm na boca do canal, a ponta anda 4 mm
+LEVANTAR: 10.4 kgf.m; 6.5 kgf com as maos a 1,6 m do pivo
+ESCORAS com 15 m/s: 96 N cada; flambagem 11807 N; escorregamento na garra 180 N
+PE com 260 N na estaca: 61 MPa
+MASTRO com 100 N de lado na dobradica: 24 MPa
+DEFLETOR: 375 N normal, flexao 88 MPa; empurra o mastro com 188 N

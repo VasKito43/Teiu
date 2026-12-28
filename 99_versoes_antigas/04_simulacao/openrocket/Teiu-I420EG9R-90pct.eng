@@ -1,0 +1,24 @@
+;Motor KNSB Teiu I420-E rev. 9 - caso conservador: empuxo 10% menor - 24/12/2026
+;Simulado, ainda sem queima estatica. Trocar pela curva medida.
+;Com partida de 80 ms, apagamento gradual e pressao de Campo Mourao (945 hPa).
+Teiu-I420EG9R-90pct 55.0 411 P 0.5681 1.3950 Teiu
+   0.003 19.40
+   0.006 53.24
+   0.009 81.24
+   0.015 109.21
+   0.028 165.61
+   0.061 335.10
+   0.066 348.10
+   0.073 354.46
+   0.411 380.86
+   0.791 390.36
+   1.192 379.84
+   1.422 364.22
+   1.445 356.01
+   1.470 336.04
+   1.491 302.73
+   1.516 245.89
+   1.569 89.15
+   1.604 4.68
+   1.608 0.00
+;

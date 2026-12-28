@@ -1,0 +1,5 @@
+Teiu atualizado no OpenRocket (24/12/2026)
+Build.java               parte do Teiu-estrutura-rev1.2.ork (99_versoes_antigas) e gera o .ork com a coifa antiga (OpenRocket 24.12 jar no classpath)
+CoifaInteira.java        troca a coifa pela inteira impressa: java CoifaInteira entrada.ork saida.ork 157.8 186.1 "nome" simular
+Check.java               abre o .ork, mostra avisos e simula de novo (os .eng precisam estar na pasta ThrustCurves do usuário)
+confere_rocketpy.py      os mesmos 3 voos no RocketPy 1.14; copie os dois .eng para a mesma pasta antes de rodar

@@ -1,0 +1,27 @@
+;Motor KNSB Teiu I360-E rev. 10 - caso conservador: empuxo 10% menor - 26/12/2026
+;Simulado, ainda sem queima estatica. Trocar pela curva medida.
+;Com partida de 80 ms, apagamento gradual e pressao de Campo Mourao (945 hPa).
+Teiu-I360EG10-90pct 55.0 367 P 0.5353 1.1853 Teiu
+   0.003 17.04
+   0.006 46.79
+   0.009 71.39
+   0.015 95.97
+   0.028 145.53
+   0.061 294.49
+   0.066 305.92
+   0.073 311.49
+   0.289 327.67
+   0.505 337.45
+   0.721 340.83
+   0.937 337.83
+   1.153 328.45
+   1.369 312.66
+   1.584 290.44
+   1.607 283.91
+   1.632 267.96
+   1.653 241.42
+   1.678 196.08
+   1.731 71.10
+   1.766 3.75
+   1.770 0.00
+;

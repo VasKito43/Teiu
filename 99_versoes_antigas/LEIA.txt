@@ -1,0 +1,9 @@
+Arquivos do motor rev. 9 (cano de 363 mm, garganta 10,70), guardados em 26/12/2026 quando o motor passou para a rev. 10.
+Nada foi apagado: para voltar, copie de volta para a pasta de mesmo nome.
+
+Em 26/12/2026 entraram também a estrutura rev. 1.3 (01_estrutura) e as contas da base com o motor rev. 9 (03_base_de_lancamento), quando a estrutura passou para a rev. 1.4.
+De Carenagem, Materiais e Recuperação só mudou o número da revisão citada no texto.
+
+Em 27/12/2026 entrou a estrutura rev. 1.4 (estrutura_rev1.4_2026-12-26), quando a cauda passou de fibra para impressa em PETG-CF (rev. 1.5).
+Lá estão, nas mesmas subpastas de antes, todos os arquivos que mudaram ou saíram nesse dia. Para voltar, copie de volta para a pasta de mesmo nome.
+Atenção: os discos de alumínio Q1 a Q8 da rev. 1.4 têm 1,2 mm a mais no diâmetro e não servem na cauda nova. Não corte por eles.

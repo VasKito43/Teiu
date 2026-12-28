@@ -1,0 +1,24 @@
+;Motor KNSB Teiu I420-E rev. 9 - caso provavel - 24/12/2026
+;Simulado, ainda sem queima estatica. Trocar pela curva medida.
+;Com partida de 80 ms, apagamento gradual e pressao de Campo Mourao (945 hPa).
+Teiu-I420EG9R 55.0 411 P 0.5681 1.3950 Teiu
+   0.003 21.56
+   0.006 59.15
+   0.009 90.27
+   0.015 121.34
+   0.028 184.01
+   0.061 372.33
+   0.066 386.78
+   0.073 393.84
+   0.411 423.18
+   0.791 433.73
+   1.192 422.05
+   1.422 404.69
+   1.445 395.57
+   1.470 373.38
+   1.491 336.36
+   1.516 273.22
+   1.569 99.06
+   1.604 5.21
+   1.608 0.00
+;

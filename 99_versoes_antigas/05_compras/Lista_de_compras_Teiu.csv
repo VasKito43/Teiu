@@ -1,0 +1,75 @@
+﻿Item;Qtd;Preço un. (R$);Total (R$);Situação;Grupo;Fonte do preço;Para quê / observação;Atenção (26/12/2026)
+Motor Teiú I420-E rev. 9;1;1000,00;1000,00;Comprar;Motor;valor fixo;valor reservado para o motor;
+Tecido de fibra de vidro 200 g/m², peça de 1,3 m²;2;34,90;69,80;Comprar;Laminação e acabamento;Mercado Livre;"tubos (4 camadas), coifa, cauda e ponta a ponta das aletas; os tubos pedem uma peça de ~1 m de largura";A coifa não leva mais fibra desde 24/12. O tecido vai nos tubos, na cauda e nas aletas.
+Resina epóxi de laminação + endurecedor, kit 1 kg;1;127,00;127,00;Comprar;Laminação e acabamento;Mercado Livre;laminação, selar os discos de compensado e as colagens;
+Microesfera de vidro oca, 100 g;1;28,00;28,00;Comprar;Laminação e acabamento;Mercado Livre;filetes R6 das aletas;
+Microfibra de vidro picada, 600 g;1;16,00;16,00;Comprar;Laminação e acabamento;Mercado Livre;carga da cola estrutural das aletas;
+Sílica coloidal (Aerosil 200), 100 g;1;20,80;20,80;Comprar;Laminação e acabamento;Mercado Livre;engrossar o epóxi para colar os discos de compensado;
+JB Weld Original 8265-S, 57 g;1;64,00;64,00;Comprar;Laminação e acabamento;Mercado Livre;colar os 8 discos de G10 do anel traseiro e a cauda (parte quente, aguenta ~260 °C);Os discos quentes agora são de alumínio de 2 mm, não de G10.
+Peel ply 1,0 × 1,4 m;1;58,41;58,41;Comprar;Laminação e acabamento;Mercado Livre;acabamento da laminação;
+Cera desmoldante de carnaúba, 425 g;1;29,88;29,88;Comprar;Laminação e acabamento;Mercado Livre;molde de PVC e molde da cauda;
+Fita larga transparente (PP) 45 mm;1;8,00;8,00;Comprar;Laminação e acabamento;Mercado Livre;desmoldante em espiral sobre os moldes;Filme stretch de palete também serve de desmoldante.
+Filme stretch, rolo pequeno;1;15,00;15,00;Comprar;Laminação e acabamento;estimado;compactar a laminação dos tubos;
+Rolete metálico de laminação nº 1;1;36,65;36,65;Comprar;Laminação e acabamento;Mercado Livre;tirar bolhas da laminação;
+Pincéis, copos medidores e palitos;1;25,00;25,00;Comprar;Laminação e acabamento;estimado;mistura e aplicação da resina;
+Luvas nitrílicas, caixa com 100;1;33,00;33,00;Comprar;Laminação e acabamento;Mercado Livre;proteção ao laminar;
+Máscara PFF2, 10 un.;1;30,00;30,00;Comprar;Laminação e acabamento;estimado;"lixar fibra e G10 (pó de vidro); lixar molhado";
+Kit de lixas d'água 80 a 2000;1;37,00;37,00;Comprar;Laminação e acabamento;Mercado Livre;preparar colagens e acabamento;
+Álcool isopropílico, 1 L;1;26,00;26,00;Comprar;Laminação e acabamento;Mercado Livre;limpar antes de colar;
+Primer cinza spray, kit com 3;1;59,00;59,00;Comprar;Laminação e acabamento;Mercado Livre;base da pintura;
+Tinta spray branca, kit com 2;1;44,00;44,00;Comprar;Laminação e acabamento;Mercado Livre;cor clara para o foguete não esquentar no sol;A pintura escolhida é laranja e preta. Ver a proposta de adesivo e tinta em 08_imagens_e_pintura antes de comprar.
+Durepoxi, 100 g;1;19,00;19,00;Comprar;Laminação e acabamento;Mercado Livre;ponta da coifa (opção 2 da folha 3);Dispensável: a coifa agora é inteira impressa, com a ponta maciça.
+Tubo de PVC esgoto DN75, 1,5 m;1;25,67;25,67;Comprar;Materiais e molde;Mercado Livre;molde dos dois tubos de fibra;
+Placa de G10/FR-4 2 mm, 235 × 235 mm: aletas (R$ 67,42 + frete R$ 29,08 + impostos estimados);1;140,00;140,00;Comprar;Materiais e molde;AliExpress;"4 aletas + 8 discos do anel traseiro (sobra da placa); confirmar que é epóxi + vidro (não fenolite); G10 não vai no laser";Só as 4 aletas saem desta placa. Os 8 discos agora são de alumínio. Na chegada, conferir peso de ~200 g.
+Chapa de alumínio 2 mm, 30 × 30 cm: discos quentes do anel traseiro;1;51,00;51,00;Comprar;Materiais e molde;Mercado Livre;;Discos Q1 a Q8 do anel traseiro, folha 8 do desenho. Não vai no laser.
+Compensado naval de virola 6 mm, 79 × 54 cm;1;44,71;44,71;Comprar;Materiais e molde;Mercado Livre;"10 discos da folha 8 (antepara, tampa, anel de empuxo, anel traseiro e disco de teste); frete grátis; sobra bastante";
+Papel de fibra cerâmica 1 mm, 2 × 0,61 m;1;120,00;120,00;Comprar;Materiais e molde;Mercado Livre;forro da cauda e junta do flange (sobra para muitos voos);
+Fita de alumínio de alta temperatura;1;19,00;19,00;Comprar;Materiais e molde;Mercado Livre;por cima do forro da cauda;
+Silicone de alta temperatura (vermelho);1;19,00;19,00;Comprar;Materiais e molde;Mercado Livre;colar o forro cerâmico;
+Filamento PETG-CF 1 kg;1;240,00;240,00;Já tem;Materiais e molde;Mercado Livre;coifa, espiga, luva, anel de chaves, trenó, pistão e assento da mola (~450 g no total);A coifa agora é uma peça só, de 146 g. Conte também uma coifa reserva.
+Serra-copo bimetal 54 mm;1;45,92;45,92;Opcional;Materiais e molde;Mercado Livre;"furo ø56 dos discos de G10 (serrar e lixar até a linha); a tico-tico também resolve";Para os discos de alumínio. O furo é ø56: serrar com 54 e lixar.
+Insertos de latão M4 × 6 para impressão 3D, 50 un.;1;27,90;27,90;Comprar;Fixadores;Mercado Livre;espiga da coifa (4), luva da baia (4) e botão dianteiro (1);O inserto comprado tem ø5 por fora: imprimir o furo com ~ø4,4, e não ø5,6.
+Parafuso abaulado ISO 7380 inox M4 × 20, 10 un.;1;24,09;24,09;Comprar;Fixadores;Mercado Livre;antepara da coifa na espiga (4);
+Parafuso abaulado allen M4 × 6, aço 10.9, 100 un. (tubo superior na luva);1;18,50;18,50;Comprar;Fixadores;Mercado Livre;tubo superior na luva (4);Com o botão D5 em x 665, um dos 4 dá lugar a um M4×20 de cabeça chata.
+"Parafuso abaulado allen M4 × 8, aço 10.9, 100 un. (anel traseiro; o M4 × 10 encosta no furo do motor)";1;18,50;18,50;Comprar;Fixadores;Mercado Livre;anel traseiro no tubo (3, cortar para 8 mm);Já é M4×8, não precisa cortar.
+Porca sextavada M4 inox, 100 un.;1;28,32;28,32;Comprar;Fixadores;Mercado Livre;porcas cativas do anel traseiro (3 + 1 do botão traseiro);
+Parafuso cabeça chata allen inox M4 × 16, 10 un. (botões de trilho);1;18,40;18,40;Comprar;Fixadores;Mercado Livre;"botões de trilho (2); cortar para 14 mm";Curto para o botão D5, que pede M4×20 de cabeça chata. Não comprar antes de aprovar o D5.
+Parafuso allen inox M3 × 35, 10 un.;1;33,40;33,40;Comprar;Fixadores;Mercado Livre;3 passantes do anel traseiro (se achar cabeça abaulada ISO 7380, melhor);Não foi achado abaulado neste tamanho. O cilíndrico DIN 912 também cabe.
+Porca sextavada M3 inox, 20 un.;1;17,90;17,90;Comprar;Fixadores;Mercado Livre;porcas dos 3 M3 do anel traseiro;
+Barra roscada M5 inox, 500 mm, 2 un.;1;27,00;27,00;Comprar;Fixadores;Mercado Livre;2 barras de 189 mm da baia;
+Porca borboleta M5 inox, 10 un.;1;19,00;19,00;Comprar;Fixadores;Mercado Livre;fecham a tampa da baia;
+Porca sextavada M5 inox, 20 un.;1;21,00;21,00;Comprar;Fixadores;Mercado Livre;contraporcas (2) e porcas cativas no anel de empuxo (2);
+Arruela aba larga inox M5 (5 × 20), 20 un.;1;35,82;35,82;Comprar;Fixadores;Mercado Livre;cativas no disco B do anel de empuxo (2) e apoio das borboletas;A de aba larga achada no Mercado Livre tem ø15. Serve, colada no rebaixo.
+Porcas autotravantes M5 inox + arruelas;1;20,00;20,00;Comprar;Fixadores;estimado;grampos U (4);
+Grampo U (U-bolt) inox 5 mm, 2 un.;1;48,00;48,00;Comprar;Fixadores;Mercado Livre;cordão na antepara da coifa e na tampa da baia;
+Parafuso cabeça chata para madeira 3,5 × 10, kit;1;10,00;10,00;Comprar;Fixadores;estimado;"assento da mola na tampa (3); o de 16 sai pela borda do disco de baixo";
+Trava-rosca média (tipo Loctite 243);1;40,00;40,00;Comprar;Fixadores;estimado;barras M5 nas porcas cativas do anel de empuxo;
+Botões de trilho 1010, par;1;30,00;30,00;Comprar;Fixadores;estimado;"imprimir em PETG-CF ou tornear em POM; presos por M4 cabeça chata";NÃO COMPRAR. O 1010 fica frouxo no canal 8. Usar o botão D5, impresso ou torneado.
+Mola de compressão 65Mn 3,5 × 60 × 150 (AliExpress);2;117,00;234,00;Comprar;Recuperação;AliExpress;"ejeção da coifa; 7 a 9 espiras no total (ideal 7,5); 1 para os testes em solo; preço com frete e imposto";MUDOU. A mola certa é ø62 × 150, fio 3,5, 7 espiras no total, sob medida. A de ø60 de estoque é fraca. Ver a aba Links.
+Servo MG996R (engrenagem de metal);2;46,30;92,60;Comprar;Recuperação;Mercado Livre;"trava da coifa; 1 de reserva para os testes em solo";
+Barra de aço prata ø4 × 500 mm;1;37,99;37,99;Comprar;Recuperação;Mercado Livre;2 pinos de trava ø4 × 20 (sobra muito);
+Corda de piano ø1,5 mm, 1 m;1;15,00;15,00;Comprar;Recuperação;estimado;varetas do servo até os pinos (loja de aeromodelismo);
+Cabo extensor de servo 30 cm (3 vias);2;8,00;16,00;Comprar;Recuperação;estimado;cabo do servo da coifa até a baia (passa pela tampa a 315°);
+Passa-fio de borracha 8 mm, 5 un.;1;24,81;24,81;Comprar;Recuperação;Mercado Livre;furo G da antepara (cabo do servo);
+Lubrificante seco PTFE, spray 120 ml;1;61,67;61,67;Opcional;Recuperação;Mercado Livre;"pinos de trava e pistão; grafite em pó também serve";Existe opção mais barata: spray PTFE seco de 300 ml por R$ 26,45. Também vai no canal do trilho.
+Tecido ripstop de náilon 39 g/m², 1,50 m de largura (metro);3;34,00;102,00;Comprar;Recuperação;Mercado Livre;paraquedas principal cruciforme 2,10 × 0,70 m e drogue 0,48 m;Sem drogue desde 21/12: só o paraquedas principal.
+Cordelete de náilon 2 mm 0,7 kN, 20 m;1;71,00;71,00;Comprar;Recuperação;Mercado Livre;8 linhas do paraquedas;
+Fita tubular de náilon 16 mm (metro);5;14,00;70,00;Comprar;Recuperação;Mercado Livre;cordão de choque de 4,0 m com as laçadas;
+Elo rápido oval inox 5 mm;3;15,00;45,00;Comprar;Recuperação;Mercado Livre;ligações do cordão;
+Destorcedor inox;1;35,00;35,00;Comprar;Recuperação;Mercado Livre;entre o cordão e o paraquedas;
+Tecido de aramida (Kevlar) 500 × 1200 mm;1;144,00;144,00;Opcional;Recuperação;Mercado Livre;"a ejeção por mola não precisa de manta; só como protetor do cordão na boca do tubo";Dispensável.
+Linha de costura de náilon reforçada;1;20,00;20,00;Comprar;Recuperação;estimado;costura do paraquedas;
+Placa ESP32-C3 Super Mini;1;39,90;39,90;Comprar;Eletrônica;Mercado Livre;comando do servo: detecta o apogeu e solta a trava (circuito a definir);O circuito de comando do servo ainda não foi projetado.
+Sensor barométrico BMP280 (módulo I2C);1;20,00;20,00;Comprar;Eletrônica;estimado;"apogeu; o BMP390 (R$ 77 no Mercado Livre) é mais preciso";
+UBEC 5 V / 3 A (entrada 2S a 6S);1;37,00;37,00;Comprar;Eletrônica;Mercado Livre;alimenta o servo e a placa;
+Bateria LiPo 2S 7,4 V 1000 mAh;1;159,90;159,90;Comprar;Eletrônica;Mercado Livre;uma de 450 a 500 mAh também serve e custa menos;
+Carregador balanceador LiPo iMax B3 Pro;1;57,99;57,99;Comprar;Eletrônica;Mercado Livre;carregar a LiPo;
+Buzzer ativo 5 V;1;13,99;13,99;Comprar;Eletrônica;Mercado Livre;aviso de pronto e de apogeu;
+Placas perfuradas 5 × 7 cm, 10 un.;1;19,00;19,00;Comprar;Eletrônica;Mercado Livre;montar o comando do servo;
+Chave externa (tipo parafuso ou mini chave);2;10,00;20,00;Comprar;Eletrônica;estimado;ligar a eletrônica pelos furos do anel de chaves;
+Fio flexível 26 AWG, 10 m;1;37,00;37,00;Comprar;Eletrônica;Mercado Livre;fiação da baia;
+Termo-retrátil sortido;1;20,00;20,00;Comprar;Eletrônica;estimado;isolar emendas;
+Altímetro de duplo evento (ref. Missile Works RRC3, US$ 79,99);1;920,00;920,00;Opcional;Eletrônica;importado;"só registra o voo (não comanda o servo); bom para conferir o apogeu";Opcional. Para a H1k da BAR é preciso altímetro a bordo.
+Baterias 9 V alcalinas, par;1;44,00;44,00;Opcional;Eletrônica;Mercado Livre;só se usar o RRC3;
+Clipes para bateria 9 V;1;10,00;10,00;Opcional;Eletrônica;estimado;só se usar o RRC3;
+Liberador de paraquedas Jolly Logic Chute Release (US$ 139,95);1;1609,00;1609,00;Opcional;Opcionais;importado;só na configuração B (drogue + principal a 200 m);Fora: a equipe decidiu usar um paraquedas só.

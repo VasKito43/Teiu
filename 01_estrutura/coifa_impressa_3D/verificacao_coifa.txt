@@ -1,0 +1,23 @@
+coifa_inteira_PETG-CF.stl: fechado True, corpos 1, 76.70 x 76.69 x 275.93 mm (K1 Max: 300 x 300 x 300), 145.5 g macico
+   suspenso, degrau x 250: 226 mm2
+   suspenso, nervuras do servo x 246: 548 mm2
+   suspenso, furos horizontais: 38 mm2
+   suspenso, teto da ponta x 20: 47 mm2
+   suspenso, resto: 0.0 mm2
+coifa_prova_de_encaixe_base_46mm.stl: fechado True, corpos 1, 76.70 x 76.69 x 46.00 mm (K1 Max: 300 x 300 x 300), 55.1 g macico
+   suspenso, degrau x 250: 226 mm2
+   suspenso, nervuras do servo x 246: 548 mm2
+   suspenso, furos horizontais: 38 mm2
+   suspenso, teto da ponta x 20: 0 mm2
+   suspenso, resto: 0.0 mm2
+choque com o tubo superior (ID 75.1): 0.000 mm3; folga no diametro 0.30
+choque com a antepara: 0.000 mm3
+servo entrando por tras: corpo 0.000 mm3, orelhas 0.000 mm3
+carga util ø41 entrando por tras ate x 140: 0.000 mm3
+x 30: r externo 8.70, interno 6.62, parede 2.08
+x 60: r externo 16.34, interno 14.33, parede 2.00
+x 120: r externo 28.12, interno 26.12, parede 2.00
+x 200: r externo 36.84, interno 34.82, parede 2.02
+x 240: r externo 38.21, interno 23.71, parede 14.51
+x 262.0: r externo 37.40, interno 34.40, parede 3.00
+x 275: r externo 37.40, interno 34.40, parede 3.00

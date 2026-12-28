@@ -1,0 +1,28 @@
+Cauda impressa (rev. 1.5, 27/12/2026): conferencia do modelo
+cauda_PETG-CF.stl: fechado True, corpos 1, 77.00 x 77.00 x 50.00 mm (K1 Max: 300 x 300 x 300), 13088 mm3, 16.6 g
+cauda_PETG-CF.step: solidos 1, valido True, 13080 mm3
+suspenso a mais de 45 graus: 0.0 mm2; maior inclinacao da parede: 13.4 graus da vertical
+distancia da frente: externo / interno medidos no STL (tabela do pedido)
+    0: 77.00 / 74.60 (77.00 / 74.60)
+   10: 75.55 / 73.15 (75.55 / 73.15)
+   20: 72.93 / 70.52 (72.93 / 70.53)
+   30: 69.56 / 67.16 (69.56 / 67.16)
+   40: 65.56 / 63.16 (65.56 / 63.16)
+   50: 61.00 / 58.60 (61.00 / 58.60)
+   maior diferenca 0.006 mm
+   maior desvio da malha no meio dos triangulos: por fora 0.006, por dentro 0.007 mm
+choque da casca, volume em comum (mm3):
+   Q1 (ø74.1): 0.000; menor folga radial 0.18
+   Q2 (ø73.9): 0.000; menor folga radial 0.16
+   Q3 (ø73.6): 0.000; menor folga radial 0.16
+   Q4 (ø73.2): 0.000; menor folga radial 0.18
+   Q5 (ø72.8): 0.000; menor folga radial 0.17
+   Q6 (ø72.3): 0.000; menor folga radial 0.20
+   Q7 (ø71.9): 0.000; menor folga radial 0.15
+   Q8 (ø71.3): 0.000; menor folga radial 0.19
+   P2 (ø74.8): 0.000 (so encosta, em x 1128)
+   tubo inferior: 0.000 (so encosta, em x 1128)
+   tubeira (contorno externo): 0.000
+   cabeca dos 3 M3, ISO 7380 (ø5,7 x 1,65): casca 0.000 (folga radial 0.76); forro sem recorte 0.794; forro com os 3 recortes 0.000
+   cabeca dos 3 M3, DIN 912 (ø5,5 x 3,0): casca 0.000 (folga radial 0.66); forro sem recorte 1.740; forro com os 3 recortes 0.000
+   forro com a tubeira: 0.000; menor distancia radial 10.5

@@ -1,0 +1,13 @@
+Teiu atualizado no OpenRocket (24/12/2026)
+Build.java               parte do Teiu-estrutura-rev1.2.ork (99_versoes_antigas) e gera o .ork com a coifa antiga (OpenRocket 24.12 jar no classpath)
+CoifaInteira.java        troca a coifa pela inteira impressa: java CoifaInteira entrada.ork saida.ork 157.8 186.1 "nome" simular
+Check.java               abre o .ork, mostra avisos e simula de novo (os .eng precisam estar na pasta ThrustCurves do usuário)
+confere_rocketpy.py      os mesmos 3 voos no RocketPy 1.14; copie os dois .eng para a mesma pasta antes de rodar
+
+Motor rev. 10 (26/12/2026)
+O .ork novo e o de 24/12 com o motor trocado e um espacador de 30 g; os resultados salvos foram tirados, rode as simulacoes de novo.
+confere_rocketpy.py ja usa os .eng da rev. 10. As curvas saem de 10_motor/scripts/gerar_eng.py
+
+Cauda impressa (27/12/2026)
+O Teiu_atualizado_2026-12-27_cauda_impressa.ork é o de 26/12 com a cauda em PETG-CF e o anel traseiro mais leve.
+Feito com 01_estrutura/scripts/ork/edit_rev15.py. Rode as simulações de novo ao abrir.

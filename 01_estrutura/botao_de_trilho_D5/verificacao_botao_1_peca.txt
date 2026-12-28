@@ -1,0 +1,14 @@
+peso 37.1 N
+impressa: A vertical amparado: pescoco sozinho 5.8 MPa, M4 sozinho 130 MPa
+   B vertical sem amparo: borda da aba 153 N, flexao da aba 9.0 MPa; pescoco sozinho 43 MPa
+   folga lado 0.39, frente-tras 0.49 | nariz 1.5 e 1.9 | giro 2.53 graus = 4.1 na ponta da aleta
+metal: A vertical amparado: pescoco sozinho 5.7 MPa, M4 sozinho 130 MPa
+   B vertical sem amparo: borda da aba 153 N, flexao da aba 9.0 MPa; pescoco sozinho 41 MPa
+   folga lado 0.29, frente-tras 0.49 | nariz 1.1 e 1.9 | giro 1.87 graus = 3.1 na ponta da aleta
+B: M4 puxa 271 N, porca no compensado 9.7 MPa (~20) | C deitado, so o da frente: 214 N no inserto (~470)
+impressa  A vertical amparado        momento 0.25 N.m: M4 59 MPa (450), pescoco 2 MPa (20)
+impressa  B vertical sem amparo      momento 1.82 N.m: M4 439 MPa (450), pescoco 12 MPa (20)
+impressa  C deitado, so o da frente  momento 1.19 N.m: M4 286 MPa (450), pescoco 8 MPa (20)
+metal     A vertical amparado        momento 0.25 N.m: M4 5 MPa (450), pescoco 5 MPa (200)
+metal     B vertical sem amparo      momento 1.82 N.m: M4 36 MPa (450), pescoco 39 MPa (200)
+metal     C deitado, so o da frente  momento 1.19 N.m: M4 24 MPa (450), pescoco 25 MPa (200)

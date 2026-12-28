@@ -1,0 +1,5 @@
+Scripts do motor rev. 10 (Python 3, numpy e matplotlib)
+geom10.py           medidas de todas as pecas e massas
+balistica_knsb.py   Kn, pressao, empuxo e impulso (metodo e taxa de queima de Nakka)
+gerar_eng.py        python gerar_eng.py pasta -> os dois .eng
+desenho_rev10.py    python desenho_rev10.py saida.pdf [previa.png] -> desenho A3

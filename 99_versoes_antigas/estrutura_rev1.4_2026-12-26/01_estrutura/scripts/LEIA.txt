@@ -1,0 +1,18 @@
+Scripts da estrutura rev. 1.4 (Python 3, matplotlib e ezdxf)
+py/teiu.py          fonte de todas as medidas
+py/gerar_todas.py   python3 gerar_todas.py  -> saida/ com o PDF das 9 folhas e os DXF
+py/sheet1..9.py     uma folha cada (a 9 é o encaixe do motor rev. 10)
+py/laser.py         DXF do compensado, do alumínio e das aletas
+py/massas.py        lista de massas;  py/flutter.py  conta das aletas;  py/resultados.py  números do OpenRocket
+py/geom_motor.py    só o contorno externo do motor rev. 10, para ele aparecer nos cortes. O projeto do motor está em 10_motor
+py/coifa3d.py       modelo 3D da coifa: python3 coifa3d.py pasta -> STL e STEP (precisa de cadquery)
+py/verifica_coifa.py  confere a coifa (cadquery e trimesh);  py/vista3d.py  imagem em corte (cadquery e vtk)
+py/botao1p.py       medidas do botão de trilho D5 (precisa de cadquery)
+py/detalhe1p.py, folha_torneiro.py, verifica1p.py, rend.py
+                    desenho, folha do torneiro, contas e imagens 3D do D5 (cadquery e vtk)
+py/botao_v2.py, detalhe_v2.py
+                    da proposta anterior; o D5 usa algumas funções deles
+ork/edit_rev1.py    como o .ork foi montado; parte de um arquivo anterior que não veio
+ork/edit_rev14.py   passa o .ork da rev. 1.3 para a rev. 1.4: motor, espaçador e anel de centragem
+java/CoifaInteira.java  troca a coifa com fibra pela impressa no .ork (OpenRocket 24.12 jar)
+java/Run.java       roda as simulações (OpenRocket 24.12 jar + dois arquivos .eng)
