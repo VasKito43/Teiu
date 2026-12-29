@@ -6,7 +6,7 @@ A pintura atual se chama **Couro + Bote**, de 25/12/2026. O corpo é laranja, co
 
 ![Frente e os dois lados](couro_bote_tres_vistas.jpg)
 
-As imagens são de um modelo 3D feito com as medidas reais do foguete e da base. Por fora, ele é igual ao desenho rev. 1.3, já com os botões de trilho novos (D5).
+As imagens são de um modelo 3D feito com as medidas reais do foguete e da base. Por fora, ele é igual ao desenho rev. 1.3, já com os botões de trilho novos (D5). Desde a rev. 1.6, a coifa tem também 4 parafusos em x 240, que não aparecem nas imagens.
 
 ## O que a equipe pediu
 
@@ -41,6 +41,7 @@ A proposta é adesivo impresso nos tubos e nas aletas, e tinta na coifa e na cau
 ## Cuidados
 
 - **A coifa precisa abrir.** O adesivo não pode cruzar a junta em x 250 nem cobrir os pinos da trava em x 262.
+- **A casca da coifa também sai**, para mexer na carga útil. Não cubra com tinta grossa, massa ou verniz os 4 parafusos em x 240. Pinte a casca separada, com os furos protegidos.
 - Corte o adesivo também em x 690, 710 e 1128, para o foguete continuar desmontando.
 - Deixe livres os furos de pressão e das chaves (x 700), a ventilação (x 445), os pinos de armar (x 560) e os parafusos.
 - **Peso:** a pintura completa deve somar de 80 a 100 g (estimativa). A simulação mais realista tem 100 g de folga para a construção à mão, e isso gasta quase tudo. Pese antes e depois.

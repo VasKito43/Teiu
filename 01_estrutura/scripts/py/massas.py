@@ -1,4 +1,4 @@
-"""Tabela de massas da estrutura do Teiu, rev. 1.5 (estimativa por geometria). Saida: lista de itens com massa (g) e CG (mm)."""
+"""Tabela de massas da estrutura do Teiu, rev. 1.6 (estimativa por geometria). Saida: lista de itens com massa (g) e CG (mm)."""
 import math, re, teiu as T
 PI = math.pi
 R = T.RHO
@@ -29,14 +29,16 @@ def add(g, n, m, x, mat=''): itens.append((g, n, m, x, mat))
 import mola as MO
 def ctr(x0, L): return x0 + L / 2
 A_og = area_ogiva(0, T.L_COIFA); x_og = cg_ogiva(0, T.L_COIFA)
-add('Coifa', 'Coifa inteira impressa PETG-CF (casca 2,0 mm + espiga, peca unica)', T.V_COIFA_3D * R['PETG'], T.X_CG_COIFA_3D, 'PETG-CF')
+add('Coifa', 'Casca da coifa PETG-CF 2,0 mm (sai com 4 M3)', T.V_CASCA_3D * R['PETG'], T.X_CG_CASCA_3D, 'PETG-CF')
+add('Coifa', 'Liberador PETG-CF (espiga, guias dos pinos, base da carga util), provisorio', T.V_LIB_3D * R['PETG'], T.X_CG_LIB_3D, 'PETG-CF')
+add('Coifa', '8 insertos M3 + 4 M3x8 escareados + 4 M3x8 (casca e carga util)', 7.6, (T.X_M3_CASCA + T.X_BASE_CARGA) / 2, 'aco + latao')
 add('Coifa', 'Acabamento da coifa: epoxi por fora (0,1) e por dentro (0,1) + massa', A_og * (0.10 + 0.10) * 1.2e-3 + 2.0, x_og, 'epoxi + microesfera')
 add('Coifa', f'Antepara da coifa: 2 discos de compensado naval 6 mm o{T.D_ANT_COIFA:.1f} + epoxi'.replace('.', ','), T.area_disco(T.D_ANT_COIFA) * T.T_ANT_COIFA * R['COMP'] + 2.0, ctr(T.X_ANT_COIFA, T.T_ANT_COIFA), 'compensado naval de virola')
 add('Coifa', '4 parafusos M4x20 ISO 7380 + 4 insertos de latao M4', 4 * 2.4 + 4 * 1.0, T.X_ANT_COIFA, 'aco + latao')
 add('Coifa', 'Grampo U M5 inox + 2 porcas autotravantes + arruelas (coifa)', 22.0, T.X_BAIA_REC + 6, 'aco inox')
 for n, g, x0, L, r in MO.NOVOS_TUBO_SUP[:4]:
     add('Coifa', re.sub(r'\bo(\d)', r'ø\1', n), g, ctr(x0, L), '')
-add('Coifa', 'Carga util (modelo do usuario)', 500.0, MO.X_CARGA, '-')
+add('Coifa', 'Carga util (modelo do usuario)', 500.0, ctr(MO.X_CARGA, MO.L_CARGA), '-')      # ate a rev. 1.5 a conta usava a frente da carga, nao o centro
 
 # ---------------- TUBO SUPERIOR ----------------
 m_fv_m = PI * (T.TUBO_ID + T.T_TUBO) * 1e-6 * T.N_CAMADAS_TUBO * T.FV_CAMADA_KG_M2 * 1000   # g/mm

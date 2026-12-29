@@ -35,7 +35,7 @@ def folha1(pdf, png):
     S.text(15, 275.5, 'VISTA EXTERNA', 2.7, weight='bold')
     S.text(15, 271.5, '(aletas 1 e 3 no plano do papel)', 2.0)
     og = [(x, T.r_ogiva(x)) for x in [T.L_COIFA * k / 80 for k in range(81)]]
-    V.poly(og + [(x, -r) for x, r in reversed(og)], fc=MAT['petg']['fc'], ec='k', lw=0.4)
+    V.poly(og + [(x, -r) for x, r in reversed(og)], fc=MAT['casca']['fc'], ec='k', lw=0.4)
     for x0, x1 in ((T.X_TUBO_SUP, T.X_BANDA), (T.X_TUBO_INF, T.X_TUBO_INF_FIM)):
         V.rect(x0, -T.R_EXT, x1, T.R_EXT, fc='#f2eaa0', ec='k', lw=0.4)
     V.rect(T.X_BANDA, -T.R_EXT, T.X_BANDA + 20, T.R_EXT, fc=MAT['petg']['fc'], ec='k', lw=0.4)
@@ -75,18 +75,18 @@ def folha1(pdf, png):
     corte(V2, lw=0.28)
     V2.line([-8, T.X_SAIDA + 10], [0, 0], lw=0.25, c='0.4', ls=(0, (8, 2, 1.5, 2)))
     rc = lambda x, d=0.6: T.r_ogiva(x) - d
-    B_up = [(1, 120, rc(120)), (5, 238, 6), (2, 205, T.r_ogiva(205) - 0.1), (6, 262, 31), (3, 284, 31), (4, 313, 6), (8, 480, 38), (12, 640, 36.4),
+    B_up = [(1, 120, rc(120)), (2, 205, T.r_ogiva(205) - 0.1), (32, 232, 34.6), (6, 262, 31), (3, 284, 31), (4, 313, 6), (8, 480, 38), (12, 640, 36.4),
             (13, 700, 37.9), (14, 724, 22), (21, 740, 41), (18, 765, 32), (17, 900, 38), (20, 1055, 75), (23, 1119, 35.5),
             (26, 1131, 32), (28, 1160, T._r_cauda(1160) - T.T_CAUDA / 2)]
-    B_dn = [(7, 150, -12), (9, 400, -20), (10, 572, -18), (11, 597, -32), (16, 665, -36.4), (15, 690, -12), (19, 765, -22),
+    B_dn = [(7, 165, -12), (5, 236, -6), (9, 400, -20), (10, 572, -18), (11, 597, -32), (16, 665, -36.4), (15, 690, -12), (19, 765, -22),
             (30, 788, -25.5), (22, 950, -20), (25, T.X_PARAF_ANEL, -35), (31, 1130, -26.4), (24, 1136, -31), (27, 1139.5, -24.5), (29, 1168, -31)]
     for lst, yb in ((B_up, yc + 31), (B_dn, yc - 31)):
         items = [(n, *V2.P(x, y), V2.X(x)) for n, x, y in lst]
         for n, X, Y, Xb in spread(items, 6.2):
             S.balloon(X, Y, Xb, yb, n, h=2.0)
-    S.text(15, 126, f'estações (mm a partir da ponta):  coifa 0-250 · espiga (mesma peça) 250-{T.X_ESP_FIM:.0f} · antepara da coifa {T.X_ANT_COIFA:.0f}-{T.X_BAIA_REC:.0f} · '
-           f'baia de recuperação {T.X_BAIA_REC:.0f}-{T.X_TAMPA:.0f} · tampa da baia {T.X_TAMPA:.0f}-{T.X_ELET_INI:.0f} · eletrônica {T.X_ELET_INI:.0f}-{T.X_ELET_FIM:.0f}', 1.9, color='0.25')
-    S.text(15, 122.5, f'anel de chaves 690-710 · anel de empuxo {T.X_EMPUXO:.0f}-{T.X_EMPUXO + 18:.0f} · espaçador do motor {T.X_ESPAC:.0f}-{T.X_MOTOR + 6:.0f} · motor {T.X_MOTOR:.0f}-{T.X_SAIDA:.1f}'.replace('.', ',') + f' · aletas {T.X_ALETA:.0f}-{T.X_ALETA + 109.66:.0f}', 1.9, color='0.25')
+    S.text(15, 126, f'estações (mm a partir da ponta):  casca da coifa 0-250 · liberador {T.X_BASE_CARGA:.0f}-{T.X_ESP_FIM:.0f} · carga útil 144-{T.X_BASE_CARGA:.0f} · antepara da coifa {T.X_ANT_COIFA:.0f}-{T.X_BAIA_REC:.0f} · '
+           f'baia de recuperação {T.X_BAIA_REC:.0f}-{T.X_TAMPA:.0f}', 1.9, color='0.25')
+    S.text(15, 122.5, f'tampa da baia {T.X_TAMPA:.0f}-{T.X_ELET_INI:.0f} · eletrônica {T.X_ELET_INI:.0f}-{T.X_ELET_FIM:.0f} · anel de chaves 690-710 · anel de empuxo {T.X_EMPUXO:.0f}-{T.X_EMPUXO + 18:.0f} · espaçador do motor {T.X_ESPAC:.0f}-{T.X_MOTOR + 6:.0f} · motor {T.X_MOTOR:.0f}-{T.X_SAIDA:.1f}'.replace('.', ',') + f' · aletas {T.X_ALETA:.0f}-{T.X_ALETA + 109.66:.0f}', 1.9, color='0.25')
     S.text(15, 119, f'anel traseiro {T.X_ANEL:.0f}-{T.X_ANEL_FIM:.0f} · fim do tubo inferior {T.X_TUBO_INF_FIM:.0f} · fim da cauda {T.X_FIM:.0f}', 1.9, color='0.25')
     # ---------------- vista de tras ----------------
     s3 = 1 / 4
@@ -121,12 +121,12 @@ def folha1(pdf, png):
            f'- botões de trilho: 45° (dianteiro em x {T.X_BOTAO_FRENTE:.0f}, traseiro em x {T.X_PARAF_ANEL:.0f})', 1.95, va='top', linespacing=1.45)
     notes(S, 112, 64, 'Notas gerais', [
         'Cotas em mm; estações medidas a partir da ponta da coifa.',
-        'Coifa e cauda impressas em PETG-CF (folhas 3 e 7). Tubos em fibra.\nA cauda é descartável: uma nova por lançamento.',
+        'Coifa (casca e liberador) e cauda impressas em PETG-CF (folhas 3 e 7).\nTubos em fibra. A cauda é descartável: uma nova por lançamento.',
         'Tubos: 4 camadas de tecido 200 g/m² laminadas sobre um\ntubo de PVC DN75 que serve de molde (folha 4).',
         'Medir o ø interno real dos tubos prontos e ajustar as peças que encaixam:\ndeslizantes = ID - 0,3; coladas = ID - 0,2 (projeto com ID 75,1).',
         'No corte, fixadores fora do plano aparecem rebatidos.',
         'Discos de compensado naval 6 mm: folhas 8 e 9 e DXF (laser ou tico-tico).\nAletas e discos quentes: gabarito 1:1 (não vão no laser).',
-        'Mola, pistão, servo e trava: desenho da recuperação rev. 2.',
+        'Mola, pistão, servo e trava: desenhos da recuperação rev. 4.',
         'Massas estimadas: pesar as peças e corrigir o .ork antes do voo.',
     ], h=1.8, lh=2.9)
     # ---------------- lista de pecas ----------------
@@ -136,15 +136,15 @@ def folha1(pdf, png):
     one = lambda pre: A[[k for k in A if k.startswith(pre)][0]]
     rec = lambda *pre: sum(A[k] for k in A if k.startswith(pre))
     rows = [
-        (1, 'Coifa inteira (casca + espiga)', 'PETG-CF impresso, parede 2,0', 1, f"{one('Coifa inteira'):.0f}", '3'),
+        (1, 'Casca da coifa (sai com 4 M3)', 'PETG-CF impresso, parede 2,0', 1, f"{one('Casca da coifa'):.0f}", '3'),
         (2, 'Acabamento da coifa', 'epóxi + microesfera + primer', 1, f"{one('Acabamento da coifa'):.0f}", '3'),
         (3, 'Antepara da coifa (2 discos)', 'compensado naval 6+6', 1, f"{one('Antepara'):.0f}", '3, 8'),
         (4, 'Grampo U M5 (coifa e baia)', 'inox A2', 2, '44', '3, 5'),
-        (5, 'Servo da trava + chifre', 'MG996R (comprado)', 1, f"{rec('Servo', 'Chifre'):.0f}", 'rec.'),
-        (6, 'Pino de trava ø4 x 20 + vareta', 'aço prata / corda de piano', 2, f"{rec('2 pinos de trava'):.0f}", 'rec.'),
+        (5, 'Servo da trava + disco e bielas', 'DS3235 + disco 25T (comprados)', 1, f"{rec('Servo', 'Disco'):.0f}", '3, rec.'),
+        (6, 'Pino de trava ø4 x 20', 'aço prata', 2, f"{rec('2 pinos de trava'):.0f}", 'rec.'),
         (7, 'Carga útil (modelo do usuário)', '-', 1, '500', '3'),
         (8, 'Tubo superior 440', 'fibra de vidro, 4 camadas', 1, f"{MS.m_fv_m * T.L_TUBO_SUP:.0f}", '4'),
-        (9, 'Pacote (paraquedas, cordão, elos)', 'recuperação rev. 2', 1, f"{rec('Drogue', 'Principal', 'Cordao', '3 elos'):.0f}", 'rec.'),
+        (9, 'Pacote (paraquedas, cordão, elos)', 'recuperação rev. 4', 1, f"{rec('Drogue', 'Principal', 'Cordao', '3 elos'):.0f}", 'rec.'),
         (10, 'Pistão + mola + assento', 'PETG-CF / aço mola', 1, f"{rec('Mola', 'Pistao', 'Assento'):.0f}", 'rec.'),
         (11, 'Tampa da baia (2 discos)', 'compensado naval 6+6', 1, f"{one('Tampa da baia'):.0f}", '5, 8'),
         (12, f'Luva da baia {T.X_LUVA_FIM - T.X_LUVA:.0f}', 'PETG-CF impresso', 1, f"{one('Luva'):.0f}", '5'),
@@ -167,6 +167,7 @@ def folha1(pdf, png):
         (29, 'Forro da cauda', 'papel cerâmico + fita Al', 1, '3', '7'),
         (30, 'Espaçador do motor (E1 a E8)', 'compensado naval 8 x 6', 1, f"{one('Espacador do motor'):.0f}", '9'),
         (31, 'Anel de centragem ø55 x ø50,2 x 8', 'alumínio torneado', 1, f"{one('Anel de centragem'):.0f}", '9'),
+        (32, 'Liberador da coifa + 8 M3 (provisório)', 'PETG-CF impresso', 1, f"{one('Liberador') + one('8 insertos M3'):.0f}", '3'),
     ]
     cols = [('Nº', 6), ('Peça', 49), ('Material', 44), ('Qtd', 7), ('g', 10), ('Folha', 10)]
     yb = S.table(262, 284, cols, rows, h=1.75, row_h=3.22)
@@ -177,7 +178,7 @@ def folha1(pdf, png):
         ('Comprimento / diâmetro', f'1.178 mm / ø{T.D_EXT:.0f} mm'),
         ('Massa sem motor / no lançamento', f'{RS.MASSA_OR:.2f} kg / {RS.LANC:.2f} kg'.replace('.', ',')),
         ('CG lanç. / fim da queima / CP', f'{RS.CG_LANC} / {RS.CG_QUEIMA} / {RS.CP} mm'),
-        ('Estabilidade lanç. / fim queima', f'{RS.ESTAB_LANC:.2f} / {RS.ESTAB_QUEIMA:.2f} cal (mín. {RS.ESTAB_MIN:.2f})'.replace('.', ',')),
+        ('Estabilidade lanç. / fim queima', f'{RS.ESTAB_LANC:.2f} / {RS.ESTAB_QUEIMA:.2f} cal (mínima {RS.ESTAB_MIN:.2f})'.replace('.', ',')),
         ('Apogeu nominal (vento 2 m/s)', f'{RS.APO_NOM:,} m'.replace(',', '.')),
         ('Apogeu conservador', f'{RS.APO_CON} m (motor -10%, 5 m/s)'),
         ('Apogeu com trilho de 4 m', f'{RS.APO_NOM_4M:,} m nominal; {RS.APO_CON_4M} m conservador'.replace(',', '.')),
@@ -186,7 +187,7 @@ def folha1(pdf, png):
     ]
     S.text(262, yb - 10, 'DESEMPENHO (OpenRocket 23.09)', 2.5, weight='bold')
     y3 = S.table(262, yb - 12.5, [('Item', 50), ('Valor', 76)], rows2, h=1.8, row_h=3.35)
-    legend(S, 262, y3 - 5, ['fibra', 'g10', 'petg', 'comp', 'al', 'aco', 'jbweld', 'servo', 'mola', 'pacote', 'nailon', 'epoxi', 'ceramico', 'motor'], cols=2, colw=66, rowh=3.7, h=1.8)
+    legend(S, 262, y3 - 5, ['fibra', 'g10', 'casca', 'petg', 'comp', 'al', 'aco', 'jbweld', 'servo', 'mola', 'pacote', 'nailon', 'epoxi', 'ceramico', 'motor'], cols=2, colw=66, rowh=3.7, h=1.8)
     S.save(pdf, png)
 
 if __name__ == '__main__':

@@ -3,39 +3,9 @@ import math
 import teiu as T
 import geom_motor as G
 
-N = 120
-def _ogiva(x0, x1, off=0.0, n=N):
-    return [(x0 + (x1 - x0) * i / n, T.r_ogiva(x0 + (x1 - x0) * i / n) - off) for i in range(n + 1)]
-
 R_TUBO_EXT = T.R_EXT             # 38,5
 R_TUBO_INT = T.R_INT             # 37,55
-X_PONTA = 20.0                    # ponta macica impressa
-T_FVC = T.T_ACAB_COIFA            # rev. 1.3: acabamento da coifa (epoxi + primer + tinta), no lugar da fibra
-
-def coifa_fibra():
-    """rev. 1.3: camada de acabamento (a coifa nao leva mais fibra)"""
-    o = _ogiva(0.0, T.L_COIFA)
-    i = _ogiva(0.0, T.L_COIFA, T_FVC)
-    return o + [(x, max(r, 0.0)) for x, r in reversed(i)]
-
-def coifa_petg():
-    """rev. 1.3: coifa inteira impressa (casca + espiga numa peca so): ponta macica ate X_PONTA, parede 2,0, reforco de 222 a 230, espiga ate 278"""
-    t = T.T_COIFA_PETG
-    out = [(0.5, 0.0)] + [(x, max(r, 0.0)) for x, r in _ogiva(0.5, T.L_COIFA, T_FVC)]
-    ro, ri = T.ESPIGA_OD / 2, T.ESPIGA_ID / 2
-    out += [(T.L_COIFA, ro), (T.X_ESP_FIM - 0.6, ro), (T.X_ESP_FIM, ro - 0.6), (T.X_ESP_FIM, ri), (T.X_ESPIGA, ri)]
-    xs = [T.X_REFORCO - (T.X_REFORCO - X_PONTA) * k / N for k in range(N + 1)]
-    return out + [(x, T.r_ogiva(x) - T_FVC - t) for x in xs] + [(X_PONTA, 0.0)]
-
-def espiga():
-    """espiga PETG rev. 2/rev. 1: so a parede (o ressalto o50 com 6 M3 saiu; a antepara prende em 4 bossas M4)"""
-    xo, xf = T.X_ESPIGA, T.X_ESP_FIM
-    ro, ri = T.ESPIGA_OD / 2, T.ESPIGA_ID / 2
-    return [(xo, ro), (xf, ro), (xf, ri), (xo, ri)]
-
-def bossa_pino():
-    """bossa do pino de trava o4 (12 axial x 3 para dentro), em 0 e 180 graus"""
-    return [(T.X_PINO - 6, T.ESPIGA_ID / 2), (T.X_PINO + 6, T.ESPIGA_ID / 2), (T.X_PINO + 6, T.ESPIGA_ID / 2 - 3), (T.X_PINO - 6, T.ESPIGA_ID / 2 - 3)]
+# casca, liberador e trava da coifa: perfis em trava.py (rev. 1.6)
 
 def antepara_coifa():
     """2 discos de compensado naval de virola 6 mm (lista de poligonos)"""

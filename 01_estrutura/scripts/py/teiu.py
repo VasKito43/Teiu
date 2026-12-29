@@ -6,23 +6,27 @@ em 8 discos de aluminio 2 mm (mesma chapa das aletas), sem torno. Rev. 1.1 (20/1
 Rev. 1.3 (24/12): coifa e espiga numa peca so, impressa em PETG-CF 2,0 mm, sem fibra.
 Rev. 1.4 (26/12): motor I360-E rev. 10 (cano o50 x 320). O flange da tubeira nao muda de lugar; entram o espacador da frente (43 mm) e o anel de centragem de tras.
 Rev. 1.5 (27/12): cauda impressa em PETG-CF, parede 1,2, descartavel (uma nova por lancamento), colada com silicone. Os discos Q1-Q8 perdem 1,2 no diametro externo.
+Rev. 1.6 (29/12): coifa em 2 pecas, casca que sai com 4 M3 + liberador (espiga, trava rev. 4 e base da carga util); da para por e tirar a carga com o servo montado.
 Estacoes x em mm a partir da ponta da coifa. Angulos a partir da aleta 1 (0 graus), sentido horario visto de tras."""
 import math
 PI = math.pi
-REV, DATA = 'rev. 1.5', '27/12/2026'
-RODAPE = 'Foguete Teiú (modelo de teste, 1 km) - estrutura completa - rev. 1.5 - 27/12/2026'
+REV, DATA = 'rev. 1.6', '29/12/2026'
+RODAPE = 'Foguete Teiú (modelo de teste, 1 km) - estrutura completa - rev. 1.6 - 29/12/2026'
 T_COMP = 6.0                 # compensado naval de virola 6 mm (cortado a laser ou na tico-tico)
 T_DISCO_Q = 2.0            # discos de aluminio 2 mm da parte quente do anel traseiro (mesma chapa das aletas)
 def area_disco(d): return PI / 4 * d * d
 def anel(D, d, L): return PI / 4 * (D * D - d * d) * L      # mm3
 
 # ---------------- materiais (g/mm3) ----------------
-T_COIFA_PETG = 2.0            # rev. 1.3 (24/12/2026): coifa toda impressa em PETG-CF, 5 perimetros de 0,4, sem fibra
+T_COIFA_PETG = 2.0            # parede da casca: PETG-CF, 5 perimetros de 0,4, sem fibra
 T_ACAB_COIFA = 0.15           # acabamento por fora (demao de epoxi + primer + tinta): a peca sai da impressora 0,15 menor no raio
-V_COIFA_3D, X_CG_COIFA_3D = 114945.0, 188.6   # volume (mm3) e CG do modelo coifa3d.py
-X_REFORCO = 222.0             # de 222 a 230 a parede engrossa por dentro ate o o68,8 da espiga (coifa e espiga sao uma peca so)
-FURO_INSERTO_M4 = 4.4         # inserto comprado M4 x 6, OD 5 (lista rev. 8)
-D_CARGA_MAX = 41.0            # o que passa entre as nervuras do servo (42) para entrar na coifa
+V_CASCA_3D, X_CG_CASCA_3D = 80079.0, 159.4    # volume (mm3) e CG do modelo coifa_casca3d.py
+V_LIB_3D, X_CG_LIB_3D = 63780.0, 243.4        # idem, liberador3d.py (provisorio ate medir servo, tubo e casca)
+X_ENC, R_ENC = 220.0, 35.8    # encaixe do liberador dentro da casca: comeco e raio (o71,6 x 30)
+X_BASE_CARGA, R_VESTE = 211.0, 35.65          # liberador: face da base da carga util e raio da parte que entra na casca (o71,3)
+X_M3_CASCA = 240.0            # 4 parafusos M3 da casca (45, 135, 225, 315 graus)
+FURO_INSERTO_M4 = 4.4         # inserto comprado M4 x 6, OD 5 (lista de compras)
+CARGA_MAX = ((56.0, 70.0), (41.0, 115.0))     # carga util que cabe na casca, apoiada na base: (diametro, comprimento)
 VARIANTE = __import__('os').environ.get('TEIU_VAR', 'projeto')   # projeto | alivio | fibra
 RHO = dict(FVP=1.60e-3, PVC=1.40e-3, FV=1.60e-3, PETG=1.27e-3, AL=2.70e-3, CEL=1.35e-3, COMP=0.65e-3, G10=1.85e-3, ACO=7.85e-3)
 FV_CAMADA_KG_M2 = 0.40      # tecido 200 g/m2 + epoxi (50% em massa), ~0,25 mm curado
@@ -56,7 +60,7 @@ L_CAUDA = 50.0
 X_FIM = X_TUBO_INF_FIM + L_CAUDA            # 1178
 R_CAUDA_FIM = 30.5                          # o61 na saida (do modelo do usuario)
 
-# espiga e antepara da coifa
+# espiga (parte do liberador desde a rev. 1.6) e antepara da coifa
 # recuperacao rev. 2 (19/12/2026): servo na base da coifa, baia de recuperacao 40 mm mais para a frente (comeca em x 290)
 # estrutura rev. 1 (20/12/2026): antepara de compensado naval de virola 2 x 6 mm (era Al 4 mm); a espiga encurta 8 mm (56 -> 48)
 DESLOC_REC = -40.0
@@ -64,10 +68,9 @@ X_BAIA_REC = 330.0 + DESLOC_REC             # 290 (nao muda: o pacote, o pistao 
 T_ANT_COIFA = 2 * T_COMP                    # 12: 2 discos colados
 X_ANT_COIFA = X_BAIA_REC - T_ANT_COIFA      # 278
 D_ANT_COIFA = TUBO_ID - 1.1                 # 74,0
-X_ESPIGA = 230.0; ESPIGA_OD = D_DESLIZ; ESPIGA_ID = D_DESLIZ - 6.0   # 74,8 / 68,8
+X_ESPIGA = 250.0; ESPIGA_OD = D_DESLIZ; ESPIGA_ID = D_DESLIZ - 6.0   # 74,8 / 68,8
 X_ESP_FIM = X_ANT_COIFA                     # 278
-L_ESPIGA = X_ESP_FIM - X_ESPIGA             # 48 (28 dentro do tubo + antepara 12 tambem dentro)
-D_COLAR = ESPIGA_OD + 0.1                  # furo do colar da coifa (espiga colada)
+L_ESPIGA = X_ESP_FIM - X_ESPIGA             # 28 dentro do tubo (a antepara, 12, tambem fica dentro)
 X_PINO = 262.0                              # pinos de trava o4 (servo), 12 mm da boca do tubo
 
 # baia de eletronica (luva) entre os tubos

@@ -1,11 +1,10 @@
-Recuperação com mola (rev. 3, 20/12/2026)
-py/mola.py          números da mola comprada (65Mn 3,5 x 62 x 150, 7 espiras), da trava e das massas
-                    (python3 mola.py imprime e grava params_mola.json)
-py/teiu.py, parts.py, secao.py, drawlib.py, pecas_mola.py, fix.py
-                    cópias da estrutura rev. 1.1, com as garras da mola nova
-py/geom9.py         só o contorno externo do motor, para ele aparecer nos cortes
+Recuperação com mola (rev. 4, 29/12/2026)
+py/mola.py          números da mola comprada (65Mn 3,5 x 62 x 150, 7 espiras) e das massas; python3 mola.py imprime tudo, com a trava
+py/pecas_mola.py    desenho do pistão, da mola, das garras e do assento
+py/caminho.py       as medidas do foguete, a coifa e a trava vêm de 01_estrutura/scripts/py (teiu.py, trava.py, parts.py, secao.py, drawlib.py)
+                    As cópias antigas dessas medidas saíram desta pasta em 29/12/2026.
 py/fm1..fm4.py      folhas 1 a 4
-py/gerar_mola.py    python3 gerar_mola.py [pasta]  -> Desenhos_recuperacao_mola_Teiu.pdf (5 folhas); precisa de matplotlib e pdfunite
+py/gerar_mola.py    python3 gerar_mola.py [pasta]  -> Desenhos_recuperacao_mola_Teiu.pdf (5 folhas); precisa de matplotlib
 desenho_paraquedas/ folha 5 (paraquedas)
 ork/edit_rev3.py    parte do Teiu-estrutura-rev1.1.ork (99_versoes_antigas/estrutura) e troca a mola e o assento
 java/Run.java       roda as simulações (OpenRocket 24.12 jar + dois arquivos .eng)

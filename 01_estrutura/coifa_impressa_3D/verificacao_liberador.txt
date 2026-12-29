@@ -1,0 +1,9 @@
+Liberador da coifa (29/12/2026, provisorio): conferencia do modelo
+solidos 1, valido True, 81.0 g, CG x 243.4
+liberador_PROVISORIO_PETG-CF.stl: fechado True, corpos 1, 74.80 x 74.80 x 67.00 mm
+   suspenso: degrau x 250 402 mm2 (com suporte); furos deitados 146 mm2; resto 50.3 mm2
+casca vestida: choque 0.000 mm3; vestindo pela frente (2, 10, 20, 35 mm antes): 0.000 mm3, 0.000 mm3, 0.000 mm3, 0.000 mm3
+tubo superior: choque com a espiga 0.000 mm3
+servo 40,7 x 20 x 40,5: montado 0.000 mm3; entrando por tras 0.000 mm3, 0.000 mm3
+carga util o56 x 70 sobre a base: choque com a casca 0.000 mm3
+carga util o41 x 115 sobre a base: choque com a casca 0.000 mm3

@@ -4,36 +4,44 @@
 
 | Caso | Apogeu | Pouso | Para que serve |
 | --- | --- | --- | --- |
-| **Provável** | 985 m | uns 610 m a favor do vento | expectativa para o voo de teste |
-| Conservador | 797 m | uns 1,3 km | tamanho do campo e busca |
-| Balístico (paraquedas não abre) | 985 m | uns 470 m contra o vento | segurança |
+| **Provável** | 965 m | uns 580 m a favor do vento | expectativa para o voo de teste |
+| Conservador | 780 m | uns 1,3 km | tamanho do campo e busca |
+| Balístico (paraquedas não abre) | 965 m | uns 470 m contra o vento | segurança |
 | Ideal, estrutura rev. 1.3 e motor rev. 9 | 1.081 m | - | comparação com projetos antigos |
 
 O provável usa vento de 2,5 m/s. O conservador usa motor 10% mais fraco e vento de 6 m/s. O campo ideal é grande e com vento fraco.
 
-Os números são do RocketPy com o motor rev. 10 (cano de 320 mm), de 26/12/2026. O OpenRocket 23.09, já com a cauda impressa e com vento constante, dá 982, 785 e 983 m (média de 3 rodadas, em 27/12/2026).
+Os números são do RocketPy, de 29/12/2026, com a estrutura rev. 1.6 e o motor rev. 10 (cano de 320 mm).
 
-**Cauda impressa (estrutura rev. 1.5):** o foguete fica 6 g mais leve, e o OpenRocket dá uns 2 a 3 m a mais de apogeu. O RocketPy não foi rodado de novo. Com uma diferença desse tamanho, a tabela continua valendo.
+**Coifa em 2 peças e trava nova (estrutura rev. 1.6):** o foguete fica 59 g mais pesado, tudo no nariz. O apogeu provável cai de 985 para 965 m, e a estabilidade sobe de 2,75 para 2,84 calibres. O OpenRocket 23.09 mostra a mesma queda, de 22 m, com vento constante de 2 m/s: de 994 para 972 m.
 
 ## A meta de 1 km
 
-Com o motor rev. 10, o provável fica uns 15 m abaixo de 1 km. No mesmo cálculo, o motor rev. 9 dava 1.007 m. O que muda esse número:
+Com o motor rev. 10, o provável fica uns 35 m abaixo de 1 km. O que muda esse número:
 
 | Caso | Apogeu provável |
 | --- | --- |
+| Estrutura rev. 1.6 e motor rev. 10 | 965 m |
+| 100 g a menos no foguete | 1.002 m |
+| Carga útil de 0,8 kg em vez de 0,5 kg | 861 m |
+| Carga útil de 1,0 kg | 797 m |
+
+Estas opções foram calculadas antes, com a coifa de peça única. Desconte uns 20 m de cada uma:
+
+| Caso, com a estrutura anterior | Apogeu provável |
+| --- | --- |
 | Motor rev. 10, garganta ø10,00 | 985 m |
-| 100 g a menos no foguete | 1.022 m |
 | Garganta ø9,50 (exige cano 6061-T6 ou 6351-T6) | 1.031 m |
 | Cano de 340 mm | 1.083 m |
 | Motor rendendo como o Impulser de Nakka (129 s) | 1.183 m |
 | Cano de aço em vez de alumínio | 756 m |
 | Só cortar o cano, sem refazer grãos e tubeira | 800 m |
 
-No caso conservador nenhuma versão chega a 1 km: a rev. 9 dava 820 m, a rev. 10 dá 797 m e a garganta ø9,50 dá 845 m. A queima estática é que vai dizer em qual caso o motor está.
+No caso conservador nenhuma versão chega a 1 km. A atual dá 780 m. A queima estática é que vai dizer em qual caso o motor está.
 
 ## O que tem na pasta
 
-- `openrocket/Teiu_atualizado_2026-12-27_cauda_impressa.ork`: o modelo mais atual, para o OpenRocket 24.12.
+- `openrocket/Teiu_atualizado_2026-12-29_coifa_2_pecas.ork`: o modelo mais atual, para o OpenRocket 24.12. O 23.09 também abre, mas não lê o vento que aumenta com a altura.
 - `openrocket/Teiu-I360EG10.eng`: curva de empuxo provável.
 - `openrocket/Teiu-I360EG10-90pct.eng`: a mesma com 10% a menos.
 - `rocketpy/Teiu_primeiro_voo_RocketPy.ipynb`: notebook didático em português, já com o motor rev. 10.
@@ -46,13 +54,13 @@ Os arquivos do motor rev. 9 estão em `99_versoes_antigas`.
 2. Abra ou reinicie o OpenRocket e carregue o `.ork`.
 3. Na aba de simulações, rode de novo. O `.ork` novo vem sem resultados salvos: sem os `.eng` na pasta, ele abre sem motor.
 
-O `.ork` da pasta `01_estrutura` já usa esses mesmos `.eng`. Os da pasta `02_recuperacao` usam uma curva antiga, `Teiu-I420EG9`, que não veio no pacote. Para simular com eles, troque o motor por `Teiu-I360EG10`.
+O `.ork` da pasta `01_estrutura` já usa esses mesmos `.eng`.
 
 ## O que o modelo atualizado considera
 
-- Estrutura rev. 1.3 (coifa inteira impressa) com a cauda da rev. 1.5, recuperação rev. 3, um paraquedas no apogeu e botões de latão D5.
+- Estrutura rev. 1.6 (coifa em 2 peças e cauda impressa), recuperação rev. 4, um paraquedas no apogeu e botões de latão D5. O peso do liberador da coifa ainda é provisório.
 - Motor rev. 10 e um espaçador de 43 mm (30 g) entre o anel de empuxo e o motor. As peças da estrutura rev. 1.4 pesam 41 g, o que tira uns 3 m.
-- 2,519 kg sem motor, 3,704 kg no lançamento e 2,76 calibres de estabilidade.
+- 2,578 kg sem motor, 3,763 kg no lançamento e 2,84 calibres de estabilidade.
 - Saída do trilho a uns 25 a 27 m/s.
 - Campo Mourão: 585 m de altitude, 27 °C e 945 hPa.
 - Vento de leste, que aumenta com a altura. Trilho de 4 m a 85°.
@@ -92,7 +100,7 @@ Os dois se completam: projete no OpenRocket e leve massa, CG e arrasto para o Ro
 2. Suba o `.ipynb`.
 3. Rode uma célula por vez com Shift + Enter, de cima para baixo.
 
-O notebook usa a estrutura rev. 1.2 ideal, com 2,393 kg (30 g são do espaçador). Resultado: 1.065 m com o motor rev. 10, contra 1.094 m com o rev. 9. Ele inclui o voo balístico e uma varredura de vento.
+O notebook usa a estrutura rev. 1.6 ideal, com 2,488 kg sem motor. Resultado: 1.027 m, o mesmo do OpenRocket. Com a estrutura rev. 1.2, mais leve, dava 1.065 m. Ele inclui o voo balístico e uma varredura de vento.
 
 Uma lição aprendida: crie um foguete novo para cada voo. Reaproveitar o mesmo com paraquedas gera erros de divisão por zero.
 

@@ -18,7 +18,7 @@ def mm_font(h):
 
 
 class Sheet:
-    def __init__(self, title, subtitle, sheet_no, n_sheets, scale_txt, size=A3, footer='Foguete Teiú (modelo de teste) - estrutura - rev. 1.5 - 27/12/2026'):
+    def __init__(self, title, subtitle, sheet_no, n_sheets, scale_txt, size=A3, footer='Foguete Teiú (modelo de teste) - estrutura - rev. 1.6 - 29/12/2026'):
         self.W, self.H = size
         self.fig = plt.figure(figsize=(self.W / 25.4, self.H / 25.4))
         self.ax = self.fig.add_axes([0, 0, 1, 1])
@@ -185,6 +185,7 @@ class View:
 MAT = {
     'fibra':      dict(fc='#f6e27a', hatch='////', ec='#7a6a10', nome='fibra de vidro + epóxi'),
     'petg':       dict(fc='#a9d4f5', hatch='----', ec='#1f5f8b', nome='PETG impresso'),
+    'casca':      dict(fc='#f8cf9a', hatch='////', ec='#8a4b08', nome='PETG-CF impresso (casca da coifa)'),
     'pvc':        dict(fc='#d9d9d9', hatch='\\\\', ec='#444444', nome='tubo PVC DN75'),
     'comp':       dict(fc='#f0d9b0', hatch='||||', ec='#8a6a30', nome='compensado naval de virola 6 mm'),
     'al':         dict(fc='#c9d3e0', hatch='xxx', ec='#3a4a60', nome='alumínio (discos quentes, centragem)'),
@@ -200,7 +201,7 @@ MAT = {
     'grafite':    dict(fc='#555555', hatch=None, ec='#222222', nome='grafite (inserto)'),
     'durepoxi':   dict(fc='#bdb38f', hatch='..', ec='#5c5535', nome='massa epóxi (durepoxi)'),
     'latao':      dict(fc='#d4b44a', hatch=None, ec='#6b5a12', nome='latão (insertos)'),
-    'servo':      dict(fc='#5b5f66', hatch=None, ec='#202226', nome='servo MG996R (comprado)'),
+    'servo':      dict(fc='#5b5f66', hatch=None, ec='#202226', nome='servo DS3235 (comprado)'),
     'mola':       dict(fc='#8a96a8', hatch=None, ec='#2a2f38', nome='mola (arame de aço)'),
     'jbweld':     dict(fc='#6e6e6e', hatch=None, ec='#333333', nome='JB Weld (epóxi de alta temperatura)'),
     'pacote':     dict(fc='#f9b7a0', hatch=None, ec='#a04a2a', nome='paraquedas / cordão (pacote)'),

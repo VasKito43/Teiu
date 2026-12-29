@@ -125,8 +125,8 @@ def folha2(pdf, png):
     S.text(VB.X(640) - 1, yB, 'motor e espaçador entram por trás (M6 fora)', 1.7, ha='right', va='center')
     S.line([16, ox + 1440 * se], [yA, yA], lw=0.2, c='0.45', ls=(0, (8, 2, 1.5, 2)))
     seq = [
-        'M1 coifa impressa inteira (casca + espiga) + servo e trava + antepara de',
-        '     compensado (4 M4) + grampo U',
+        'M1 coifa em 2 peças: casca (sai com 4 M3) e liberador com a carga útil, o servo,',
+        '     a trava, a antepara de compensado (4 M4) e o grampo U',
         'M2 tubo superior (leva o pacote da recuperação dentro)',
         'M3 tampa da baia + assento, mola e pistão + trenó e eletrônica',
         '     (corre nas 2 barras M5, fixas no anel de empuxo)',
@@ -144,25 +144,25 @@ def folha2(pdf, png):
         'Assento + mola + pistão na tampa (3 parafusos); elo 3 no grampo U da tampa.',
         'Vestir M2 sobre a luva; 4 M4. Armar a mola e pôr os 2 pinos de armar.',
         'Dobrar o paraquedas pela boca; elo 1 no grampo U da coifa; ligar o servo.',
-        'Coifa na boca do tubo; servo em "travado"; tirar os pinos de armar.',
+        'Carga útil no liberador e casca com 4 M3; coifa na boca do tubo, em "travado".',
         'Motor com o espaçador, por trás, até encostar no anel de empuxo; junta\ncerâmica nova no flange da tubeira; M6 com 3 M4 + botão traseiro.',
-        'Ligar a eletrônica só no trilho, com o foguete já erguido.',
+        'No trilho, erguido: ligar a eletrônica, confirmar "travado" e só então\ntirar os 2 pinos de armar.',
     ]
     notes(S, 18, 71, 'Montagem para o voo (ordem; detalhes no desenho da recuperação)', seq2, h=1.85, lh=3.2)
 
     # ---------------- detalhe A ----------------
     VA = detalhe(S, 218, 336, -22, 50, 18, 181, titulo='DETALHE A - COIFA / TUBO SUPERIOR (1:1)')
     baloes(S, VA, [
-        ((236, 37.9), (230, 46.0), 'coifa inteira impressa, PETG-CF 2,0'),
-        ((250.2, 38.0), (242, 46.0), 'degrau: encosta na boca do tubo'),
-        ((262, 37.0), (252, 46.0), 'pino de trava ø4 aço (0° e 180°)'),
-        ((265, 32.9), (268, 46.0), 'bossa do pino'),
-        ((238, 4.0), (226, 14.0), 'servo MG996R da trava'),
+        ((231, 37.0), (224, 46.0), 'casca da coifa, PETG-CF 2,0'),
+        ((240, 35.0), (236, 46.0), 'M3x8 escareado + inserto M3 (4x, 45°)'),
+        ((262, 37.0), (256, 46.0), 'pino de trava ø4 aço (0° e 180°)'),
+        ((265.8, 27.5), (268, 46.0), 'guia longa do pino, r 24,0'),
+        ((238, 4.0), (226, 20.0), 'servo DS3235 da trava'),
         ((300, 38.0), (300, 46.0), 'tubo de fibra, 4 camadas (~1 mm)'),
-        ((273, 36.0), (280, 46.0), 'espiga ø74,8, mesma peça (folga 0,3)'),
+        ((275, 36.0), (280, 46.0), 'liberador: espiga ø74,8 (folga 0,3)'),
         ((289, 29.0), (312, 46.0), 'M4x20 + inserto M4 (4x, r 29)'),
-        ((281, 8.0), (270, 6.0), 'antepara: 2 discos de compensado 6 mm'),
-        ((274, 14.0), (270, 24.5), 'porcas autotravantes do grampo U'),
+        ((281, 4.0), (292, 6.0), 'antepara: 2 discos de compensado 6 mm'),
+        ((274.5, 13.5), (294, 22.0), 'porcas autotravantes do grampo U'),
         ((308, 10.0), (314, 24.0), 'grampo U M5 (rosca ≥ 20 mm)'),
     ], 22, 176.5, 2, 64, 3.1, rb=1.8, h=1.5)
     # ---------------- detalhe C ----------------
@@ -210,9 +210,9 @@ def folha2(pdf, png):
     ], 22, 100.0, 2, 90, 3.0, rb=1.7, h=1.45)
     # ---------------- tabela de juntas ----------------
     rows = [
-        ('J1', 'coifa / tubo sup.', f'espiga ø74,8 (parte da coifa) entra {T.X_ESP_FIM - T.X_TUBO_SUP:.0f} mm no tubo; 2 pinos de aço ø4 do servo a 0° e 180°,\nx {T.X_PINO:.0f}, travam a coifa contra a mola', 'a cada voo'),
-        ('J2', 'coifa / espiga', 'peça única impressa em PETG-CF: sem colagem', '-'),
-        ('J3', 'antepara / coifa', '2 discos de compensado colados entre si; 4 M4x20 ISO 7380 em insertos M4 nas\nbossas da espiga (r 29; 30°, 150°, 210°, 330°)', 'sim'),
+        ('J1', 'coifa / tubo sup.', f'espiga ø74,8 (parte do liberador) entra {T.X_ESP_FIM - T.X_TUBO_SUP:.0f} mm no tubo; 2 pinos de aço ø4 do servo a 0° e 180°,\nx {T.X_PINO:.0f}, travam a coifa contra a mola', 'a cada voo'),
+        ('J2', 'casca / liberador', 'encaixe ø71,6 x 30; 4 M3x8 escareados em insertos M3, x 240, a 45°+90°; sem cola', 'sim (carga útil)'),
+        ('J3', 'antepara / liberador', '2 discos de compensado colados entre si; 4 M4x20 ISO 7380 em insertos M4 nas\nbossas do liberador (r 29; 30°, 150°, 210°, 330°)', 'sim'),
         ('J4', 'tubo sup. / luva', 'tubo desliza 90 mm sobre a luva; 4 M4x6 ISO 7380 em insertos M4 nas bossas,\nx 665, a 45°+90°', 'sim (eletrônica)'),
         ('J5', 'luva / tubo inf.', 'luva colada 46 mm no tubo inferior + anel de chaves colado sobre a luva\n(epóxi + sílica; lixar a fibra com lixa 80)', 'não'),
         ('J6', 'anel de empuxo / tubo', '3 discos colados entre si e no tubo (epóxi + sílica), x 756-774; sem parafusos', 'não'),

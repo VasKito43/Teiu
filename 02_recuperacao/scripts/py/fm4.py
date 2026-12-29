@@ -1,5 +1,6 @@
 """Folha 4: sequencia da ejecao, cordao, montagem/armacao, eventos simulados, massas e testes."""
 import math
+import caminho
 from matplotlib.patches import Arc
 import teiu as T, parts as P, mola as M, pecas_mola as PM
 from drawlib import Sheet, View, MAT, mpoly, legend, notes
@@ -14,7 +15,7 @@ def quadro(S, V, passo, clip):
     xf = M.X_PISTAO_ARM if passo <= 2 else M.X_PISTAO_LIV
     # coifa (contorno) deslocada
     og = [(x + dn, T.r_ogiva(x)) for x in [T.L_COIFA * k / 60 for k in range(61)]]
-    V.poly(og + [(x, -r) for x, r in reversed(og)] , fc=MAT['petg']['fc'], ec='k', lw=0.3, z=3)
+    V.poly(og + [(x, -r) for x, r in reversed(og)] , fc=MAT['casca']['fc'], ec='k', lw=0.3, z=3)
     V.rect(T.X_ESPIGA + dn, -37.4, T.X_ESP_FIM + dn, 37.4, fc=MAT['petg']['fc'], ec='k', lw=0.3, z=3)
     V.rect(T.X_ANT_COIFA + dn, -37, T.X_BAIA_REC + dn, 37, fc=MAT['comp']['fc'], ec='k', lw=0.3, z=3)
     V.rect(M.X_SERVO_FUNDO + dn, -10, M.X_SERVO_TOPO + dn, 10, fc=C['servo']['fc'], ec='k', lw=0.2, z=4)
@@ -25,7 +26,7 @@ def quadro(S, V, passo, clip):
         V.rect(250, s * 37.55, 700, s * 38.5, fc=MAT['fibra']['fc'], ec=MAT['fibra']['ec'], lw=0.2, z=2)
     V.rect(T.X_TAMPA, -37.4, T.X_TAMPA + 12, 37.4, fc=MAT['comp']['fc'], ec=MAT['comp']['ec'], lw=0.2, z=2)
     # pinos de trava
-    pr = {1: 0, 2: 5, 3: 5, 4: 5}[passo]
+    pr = {1: 0, 2: 3, 3: 3, 4: 3}[passo]
     for s in (1, -1):
         V.rect(M.X_TRAVA - 2 + dn, s * (18.3 - pr), M.X_TRAVA + 2 + dn, s * (38.3 - pr), fc='#b00000', ec='k', lw=0.2, z=6)
     # mola (zigue-zague) e pistao
@@ -62,7 +63,7 @@ def folha4(pdf, png):
     # ================= A: sequencia =================
     S.text(15, 278, 'A - SEQUÊNCIA DA EJEÇÃO (corte esquemático, de x -540 a 700)', 2.7, weight='bold')
     txt = {1: f'1. No trilho: mola armada ({M.F_ARMADA:.0f} N), coifa presa pelos 2 pinos.',
-           2: '2. Apogeu + 1 s: o servo gira 30°, os pinos recolhem 4-5 mm.',
+           2: '2. Apogeu + 1 s: o servo gira 35°, os pinos recolhem 2 a 3 mm.',
            3: f'3. A mola empurra pistão, pacote e coifa (~4 m/s); o pistão para em x {M.X_PISTAO_LIV:.0f}.',
            4: '4. A coifa sai, mas fica presa no cordão; o principal abre e tudo desce junto.'}
     for passo in (1, 2, 3, 4):
@@ -131,9 +132,10 @@ def folha4(pdf, png):
         ('5', 'Empacotar pela boca: cordão B-C em Z, principal dobrado (burrito, sem manta), drogue (só config. B), trecho A.'),
         ('6', 'Elo 1 no grampo U da coifa (é ele que mantém a coifa presa ao foguete). Ligar o conector do servo na antepara.'),
         ('7', f'Servo em "destravado"; encaixar a coifa na marca de 0°; servo em "travado": ver os 2 pinos nos furos de x {M.X_TRAVA:.0f}.'),
-        ('8', 'Tirar os 2 pinos de armar (fita vermelha). A mola passa a empurrar a coifa contra os pinos de trava.'),
-        ('9', 'No trilho, apontado para cima: ligar a eletrônica. Daqui em diante ninguém comanda o servo pelo solo.'),
-        ('10', 'Depois do voo: conferir pinos, varetas e garras; rearmar sempre pelo passo 4.'),
+        ('8', 'Carga útil: 4 M3 na base do liberador, depois a casca com 4 M3. Dá para trocar a qualquer hora, desde que a eletrônica\nesteja desligada e os 2 pinos de armar no lugar.'),
+        ('9', 'No trilho, apontado para cima: ligar a eletrônica e confirmar "travado".'),
+        ('10', 'Só então tirar os 2 pinos de armar (fita vermelha). A mola passa a empurrar a coifa contra os pinos de trava.'),
+        ('11', 'Depois do voo: conferir pinos, bielas e garras; rearmar sempre pelo passo 4.'),
     ]
     yb = S.table(15, 159, [('#', 6), ('Etapa', 204)], passos, h=1.9, row_h=3.9)
 
@@ -145,7 +147,7 @@ def folha4(pdf, png):
         'Ejeção completa sem motor, foguete na horizontal sobre roletes e pacote real: coifa ≥ 2 m e cordão esticado (filmar).',
         'Choque: foguete armado e travado, bater a base de 10 cm de altura num tapete 10 vezes: a trava não pode soltar.',
         'Repetir o teste de trava depois de 1 h ao sol (servo e PETG quentes).',
-        'Amarração: pendurar 30 kg (300 N) no cordão preso ao grampo U da coifa montada: nada pode soltar nem trincar.',
+        'Amarração: pendurar 30 kg no cordão preso ao grampo U da coifa montada, com a base da carga útil presa: nada pode trincar.',
     ]
     y = yb - 11
     for i, t in enumerate(testes):
@@ -154,36 +156,37 @@ def folha4(pdf, png):
     S.text(15, y - 6.7, 'com UBEC de 5-6 V e LiPo 2S. No OpenRocket segue a reserva de 30 g para ela.', 1.95, weight='bold')
 
     # ================= D: eventos =================
-    S.text(232, 163, 'D - EVENTOS DO VOO (OpenRocket 24.12, estrutura rev. 1.1 + mola comprada)', 2.7, weight='bold')
+    S.text(232, 163, 'D - EVENTOS DO VOO (OpenRocket 23.09, estrutura rev. 1.6, motor rev. 10)', 2.7, weight='bold')
     cols = [('Evento', 41), ('A nominal', 32), ('A conserv.', 32), ('B nominal', 32), ('B conserv.', 32)]
     rows = [
-        ('Saída do trilho 2 m / 4 m', '19,9 / 28,4 m/s', '18,8 / 26,8 m/s', '19,9 m/s', '18,8 m/s'),
-        ('Fim da queima (1,49 s)', '116 m', '102 m', '116 m', '103 m'),
-        ('Apogeu', '1.077 m, 14,8 s', '890 m, 13,7 s', '1.076 m, 14,8 s', '894 m, 13,7 s'),
-        ('Ejeção (apogeu + 1 s)', '19,8 m/s', '24,1 m/s', '23,5 m/s', '23,9 m/s'),
+        ('Saída do trilho 2 m / 4 m', '18,8 / 26,9 m/s', '17,7 / 25,4 m/s', '18,8 m/s', '17,7 m/s'),
+        ('Fim da queima (1,75 s)', '136 m', '119 m', '136 m', '122 m'),
+        ('Apogeu', '1.025 m, 14,6 s', '835 m, 13,3 s', '1.024 m, 14,6 s', '835 m, 13,4 s'),
+        ('Ejeção (apogeu + 1 s)', '19,6 m/s', '25,8 m/s', '20 m/s', '25 m/s'),
         ('Abre na ejeção', 'principal', 'principal', 'drogue', 'drogue'),
-        ('Descida sob o drogue', '-', '-', '23,6 m/s', '23,6 m/s'),
-        ('Principal a 200 m', '-', '-', 'a 23,5 m/s', 'a 23,9 m/s'),
-        ('Descida sob o principal', '5,3 m/s', '5,3 m/s', '5,2 m/s', '5,2 m/s'),
-        ('Pouso / deriva', '214 s / 97 m', '178 s / 457 m', '90 s / 197 m', '81 s / 63 m'),
-        ('Estabilidade mínima', '2,39 cal', '1,97 cal', '2,36 cal', '2,04 cal'),
+        ('Descida sob o drogue', '-', '-', '23,3 m/s', '23,3 m/s'),
+        ('Principal a 200 m', '-', '-', 'a 23,1 m/s', 'a 23,1 m/s'),
+        ('Descida sob o principal', '5,3 m/s', '5,3 m/s', '5,1 m/s', '5,1 m/s'),
+        ('Pouso / deriva', '206 s / 93 m', '170 s / 414 m', '87 s / 195 m', '78 s / 109 m'),
+        ('Estabilidade mínima', '2,51 cal', '1,95 cal', '2,50 cal', '1,97 cal'),
     ]
     yb2 = S.table(232, 159, cols, rows, h=1.85, row_h=3.8)
-    S.text(232, yb2 - 3.3, 'nominal: motor I420-E, vento 2 m/s; conserv.: motor 10% mais fraco, vento 5 m/s com rajadas', 1.8, color='0.25')
+    S.text(232, yb2 - 3.3, 'média de 3 rodadas; nominal: motor I360-E, vento 2 m/s; conserv.: motor 10% mais fraco, vento 5 m/s com rajadas', 1.8, color='0.25')
     S.text(232, yb2 - 6.6, '(o apogeu conservador varia ~±15 m entre rodadas). Descida = velocidade vertical. Trilho a 5°.', 1.8, color='0.25')
 
     # ================= E: massas =================
     ye = yb2 - 13
-    S.text(232, ye, 'E - MASSA: O QUE MUDA DA REV. 2 (a estrutura rev. 1.1 já tem a recuperação)', 2.7, weight='bold')
-    r3 = M.resumo3()
+    S.text(232, ye, 'E - MASSA: O QUE MUDA DA REV. 3 (coifa de peça única e MG996R)', 2.7, weight='bold')
     rows = [
-        (f'Mola comprada ø{M.D_EXT_MOLA:.0f} × {M.L_LIVRE:.0f}, {M.N_TOTAL:.0f} espiras, 65Mn (era ø63,5 × 140 sob medida)', f'{r3["mola"]:+.1f} g'.replace('.', ',')),
-        ('Assento: 3 parafusos 3,5 × 10 (eram 3,5 × 16)', f'{r3["assento"]:+.1f} g'.replace('.', ',')),
-        ('Total', f'{r3["total"]:+.0f} g'),
+        ('Coifa em 2 peças: casca 102 g + liberador 81 g (era 146 g)', '+36,7 g'),
+        ('8 insertos e 8 parafusos M3 (casca e carga útil)', '+7,6 g'),
+        ('Servo DS3235 65 g (era MG996R, 55 g)', '+10,0 g'),
+        ('Disco, bielas, pinos e parafusos (era chifre e varetas)', '+5,0 g'),
+        ('Total', '+59,3 g'),
     ]
     ye2 = S.table(232, ye - 3.5, [('Item', 136), ('Δ massa', 37)], rows, h=1.85, row_h=3.8)
-    S.text(232, ye2 - 3.6, 'Sem motor 2,39 kg; lançamento 3,78 kg, CG 699 / 650 (fim da queima), CP 900: estabilidade', 1.85)
-    S.text(232, ye2 - 7.0, '2,62 cal no lançamento e 3,25 no fim da queima; mín. em voo 1,97 cal. Apogeu -4 m (estrutura rev. 1.1: 1.081 m).', 1.85)
+    S.text(232, ye2 - 3.6, 'Sem motor 2,49 kg; lançamento 3,67 kg, CG 678 / 624 (fim da queima), CP 900: estabilidade 2,88 cal no', 1.85)
+    S.text(232, ye2 - 7.0, 'lançamento e 3,58 no fim da queima; mín. em voo 1,95 cal. Apogeu -22 m (estrutura rev. 1.5: 1.047 m).', 1.85)
     S.save(pdf, png)
 
 

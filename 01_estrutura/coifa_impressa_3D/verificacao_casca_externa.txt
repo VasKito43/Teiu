@@ -1,0 +1,12 @@
+Casca externa da coifa (29/12/2026): conferencia do modelo
+solidos 1, valido True, 101.7 g, CG x 159.4
+coifa_casca_externa_PETG-CF.stl: fechado True, corpos 1, 76.70 x 76.69 x 247.93 mm (K1 Max: 300 x 300 x 300), 101.5 g macico
+   suspenso, teto da ponta x 20: 47 mm2; resto: 8.8 mm2
+   x 30: r externo 8.70, interno 6.62, parede 2.08
+   x 60: r externo 16.34, interno 14.29, parede 2.04
+   x 120: r externo 28.12, interno 26.04, parede 2.08
+   x 200: r externo 36.84, interno 34.80, parede 2.04
+   x 218: r externo 37.73, interno 35.69, parede 2.04
+   x 222: r externo 37.88, interno 35.80, parede 2.08
+   x 232: r externo 38.15, interno 35.79, parede 2.36
+   x 249: r externo 38.35, interno 35.80, parede 2.55

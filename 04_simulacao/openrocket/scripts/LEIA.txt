@@ -11,3 +11,8 @@ confere_rocketpy.py ja usa os .eng da rev. 10. As curvas saem de 10_motor/script
 Cauda impressa (27/12/2026)
 O Teiu_atualizado_2026-12-27_cauda_impressa.ork é o de 26/12 com a cauda em PETG-CF e o anel traseiro mais leve.
 Feito com 01_estrutura/scripts/ork/edit_rev15.py. Rode as simulações de novo ao abrir.
+
+Coifa em 2 peças (29/12/2026)
+O Teiu_atualizado_2026-12-29_coifa_2_pecas.ork é o de 27/12 com a casca, o liberador, o servo DS3235 e a trava rev. 4.
+Feito com 01_estrutura/scripts/ork/edit_rev16.py. Rode as simulações de novo ao abrir.
+confere_rocketpy.py já usa a massa, o CG e a inércia novos.

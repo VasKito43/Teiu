@@ -7,3 +7,8 @@ De Carenagem, Materiais e Recuperação só mudou o número da revisão citada n
 Em 27/12/2026 entrou a estrutura rev. 1.4 (estrutura_rev1.4_2026-12-26), quando a cauda passou de fibra para impressa em PETG-CF (rev. 1.5).
 Lá estão, nas mesmas subpastas de antes, todos os arquivos que mudaram ou saíram nesse dia. Para voltar, copie de volta para a pasta de mesmo nome.
 Atenção: os discos de alumínio Q1 a Q8 da rev. 1.4 têm 1,2 mm a mais no diâmetro e não servem na cauda nova. Não corte por eles.
+
+Em 29/12/2026 entrou a estrutura rev. 1.5 (estrutura_rev1.5_2026-12-27), quando a coifa passou de peça única para 2 peças (rev. 1.6) e a trava do servo mudou (recuperação rev. 4).
+Lá estão, nas mesmas subpastas de antes, todos os arquivos que mudaram ou saíram nesse dia. Para voltar, copie de volta para a pasta de mesmo nome.
+Os desenhos avulsos de 29/12 (coifa em 2 peças e trava rev. 4) também estão lá: viraram a folha 3 da estrutura e a folha 2 da recuperação.
+Atenção: a coifa de peça única e a trava com MG996R e varetas não servem mais. A trava antiga podia emperrar.

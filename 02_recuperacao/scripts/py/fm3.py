@@ -1,5 +1,6 @@
 """Folha 3: mola (especificacao para a fabrica), pistao, assento e montagem armada / livre sobre a tampa da baia."""
 import math
+import caminho
 import teiu as T, parts as P, mola as M, pecas_mola as PM
 from drawlib import Sheet, View, MAT, mpoly, legend, notes, PT_PER_MM
 from fm1 import RODAPE, N_FOLHAS
@@ -199,7 +200,7 @@ def folha3(pdf, png):
         'Cartucho: girar a mola para as pontas entrarem sob as 3 garras do assento e do pistão. Assento na tampa com\n3 parafusos para madeira 3,5 x 10 cabeça chata (o de 16 rompe o disco de baixo da tampa). Para abrir a baia: tirar os 3 parafusos e o cartucho inteiro.',
         f'Grampo U (20), borboletas e contraporcas (21) ficam dentro da mola: asas na tangente, face do sextavado para fora (r ≤ 26,6; mola r {num(M.D_INT_MOLA / 2)}).',
         'Cordão: elo de baixo no grampo U, passa pelo furo ø24 do pistão. Cabo do servo pelos entalhes a 315°.',
-        f'Separação: {num(M.ENERGIA_J)} J entre coifa + pacote (1,16 kg) e corpo (2,01 kg): ~{num((2 * M.ENERGIA_J / 0.73) ** 0.5)} m/s sem perdas, ~4 m/s esperado.',
+        f'Separação: {num(M.ENERGIA_J)} J entre coifa + pacote (1,27 kg) e corpo (1,96 kg): ~{num((2 * M.ENERGIA_J / 0.77) ** 0.5)} m/s sem perdas, ~4 m/s esperado.',
     ], h=2.0, lh=3.4)
     S.save(pdf, png)
 

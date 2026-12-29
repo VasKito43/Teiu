@@ -1,12 +1,13 @@
-Scripts da estrutura rev. 1.5 (Python 3, matplotlib e ezdxf)
+Scripts da estrutura rev. 1.6 (Python 3, matplotlib, ezdxf, shapely e trimesh)
 py/teiu.py          fonte de todas as medidas
 py/gerar_todas.py   python3 gerar_todas.py  -> saida/ com o PDF das 9 folhas e os DXF
 py/sheet1..9.py     uma folha cada (a 9 é o encaixe do motor rev. 10)
 py/laser.py         DXF do compensado, do alumínio e das aletas
 py/massas.py        lista de massas;  py/flutter.py  conta das aletas;  py/resultados.py  números do OpenRocket
 py/geom_motor.py    só o contorno externo do motor rev. 10, para ele aparecer nos cortes. O projeto do motor está em 10_motor
-py/coifa3d.py       modelo 3D da coifa: python3 coifa3d.py pasta -> STL e STEP (precisa de cadquery)
-py/verifica_coifa.py  confere a coifa (cadquery e trimesh);  py/vista3d.py  imagem em corte (cadquery e vtk)
+py/trava.py         medidas, contas e desenho da trava rev. 4 e da coifa em 2 peças; as folhas das pastas 01 e 02 usam este arquivo
+py/coifa_casca3d.py  modelo 3D da casca: python3 coifa_casca3d.py pasta -> STL, STEP e conferência (cadquery e trimesh)
+py/liberador3d.py   idem, liberador (provisório até medir servo, tubo e casca). Rodar os dois antes da folha 3
 py/cauda3d.py       modelo 3D da cauda: python3 cauda3d.py pasta -> STL e STEP (precisa de cadquery)
 py/verifica_cauda.py  confere a cauda: medidas, STL fechado e encaixes (cadquery e trimesh)
 py/botao1p.py       medidas do botão de trilho D5 (precisa de cadquery)
@@ -17,5 +18,6 @@ py/botao_v2.py, detalhe_v2.py
 ork/edit_rev1.py    como o .ork foi montado; parte de um arquivo anterior que não veio
 ork/edit_rev14.py   passa o .ork da rev. 1.3 para a rev. 1.4: motor, espaçador e anel de centragem
 ork/edit_rev15.py   passa o .ork da rev. 1.4 para a rev. 1.5: cauda em PETG-CF e anel traseiro mais leve. Serve também para o .ork de 04_simulacao
+ork/edit_rev16.py   passa os dois .ork para a rev. 1.6: coifa em 2 peças e trava rev. 4
 java/CoifaInteira.java  troca a coifa com fibra pela impressa no .ork (OpenRocket 24.12 jar)
 java/Run.java       roda as simulações (OpenRocket 24.12 jar + dois arquivos .eng)

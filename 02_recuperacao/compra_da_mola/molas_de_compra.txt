@@ -8,6 +8,7 @@ O que a mola precisa ter (recuperacao rev. 2):
 - Armada com 40 a 50 mm de altura, empurrando 120 a 210 N, guardando 5 a 9 J
   (separacao de ~3,5 a 5 m/s; o projeto rev. 2 da 160 N e 8 J).
 - Forca armada ate ~210 N para o servo MG996R segurar a trava com folga (FS >= 1,5).
+  (Desde 29/12/2026 o servo e o DS3235, com folga de 3 vezes a 205 N. As FS desta lista sao do MG996R.)
 
 Conta usada: k*curso = forca, E = k*curso^2/2, v = raiz(2E/0,73 kg). Script: candidatas.py.
 

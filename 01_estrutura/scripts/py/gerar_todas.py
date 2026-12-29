@@ -1,4 +1,4 @@
-"""Estrutura rev. 1.5: gera as 9 folhas A3 num PDF único + PNG de cada folha, e os DXF das peças planas.
+"""Estrutura rev. 1.6: gera as 9 folhas A3 num PDF único + PNG de cada folha, e os DXF das peças planas.
 uso: python3 gerar_todas.py [pdf] [pasta_png] [pasta_dxf]"""
 import sys, os
 from matplotlib.backends.backend_pdf import PdfPages
@@ -15,7 +15,7 @@ import laser
 
 base = 'saida'
 os.makedirs('saida/dxf/pecas', exist_ok=True)
-saida = sys.argv[1] if len(sys.argv) > 1 else f'{base}/Desenho_tecnico_estrutura_Teiu_rev1.5.pdf'
+saida = sys.argv[1] if len(sys.argv) > 1 else f'{base}/Desenho_tecnico_estrutura_Teiu_rev1.6.pdf'
 pasta_png = sys.argv[2] if len(sys.argv) > 2 else f'{base}'
 pasta_dxf = sys.argv[3] if len(sys.argv) > 3 else f'{base}/dxf'
 with PdfPages(saida) as pdf:

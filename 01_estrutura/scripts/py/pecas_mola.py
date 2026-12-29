@@ -5,8 +5,6 @@ from drawlib import mpoly, mrect, MAT
 
 PI = math.pi
 R_I, R_E = T.R_INT, T.R_EXT                       # tubo 37,55 / 38,5
-ESP_RO, ESP_RI = T.ESPIGA_OD / 2, T.ESPIGA_ID / 2  # 37,4 / 34,4
-X_ESP0, X_ESP1 = T.X_ESPIGA, T.X_ESP_FIM           # 230 / 326
 X_ANT = T.X_ANT_COIFA                              # 278 (antepara 278-290, 2 discos de compensado 6 mm)
 T_ANT = T.T_ANT_COIFA
 
@@ -16,68 +14,8 @@ COR = dict(servo=dict(fc='#5b5f66', ec='#202226'), chifre=dict(fc='#f4f4f4', ec=
            cord=dict(fc='#d6c8f0', ec='#5a3a9a'), cabo=dict(fc='#e8b400', ec='#6b5200'),
            conector=dict(fc='#222222', ec='#000000'), mola=dict(fc='#8a96a8', ec='#2a2f38'))
 
-# ---------------- espiga rev. 1 ----------------
-def espiga_parede():
-    return [(X_ESP0, ESP_RI), (X_ESP1, ESP_RI), (X_ESP1, ESP_RO), (X_ESP0, ESP_RO)]
-
-def bossa_pino():
-    a, t, h = M.BOSSA_PINO
-    return [(M.X_TRAVA - a / 2, ESP_RI - h), (M.X_TRAVA + a / 2, ESP_RI - h), (M.X_TRAVA + a / 2 + h, ESP_RI), (M.X_TRAVA - a / 2, ESP_RI)]   # rampa de 45 graus atras (sem suporte)
-
-def bossa_m4():
-    """bossa de 1 inserto M4 (fora do plano; desenhar rebatida em r 29)"""
-    r = M.R_PARAF_ANTEPARA
-    return [(X_ESP1 - 8, r - 5), (X_ESP1, r - 5), (X_ESP1, ESP_RI), (X_ESP1 - 8, ESP_RI)]
-
-def pino(r_ponta, x=M.X_TRAVA, s=1):
-    d = M.PINO_D / 2
-    r0 = r_ponta - M.PINO_L
-    return [(x - d, s * r0), (x + d, s * r0), (x + d, s * (r_ponta - 0.5)), (x + d - 0.5, s * r_ponta), (x - d + 0.5, s * r_ponta), (x - d, s * (r_ponta - 0.5))]
-
-def desenha_coifa_trava(V, lw=0.35, carga=True, rebatidos=True, cabo=True, destravado=False):
-    """corte no plano 0-180 da base da coifa: espiga rev. 1, servo, chifre, pinos, antepara, grampo U."""
-    mpoly(V, P.coifa_petg(), 'petg', mirror=True, lw=lw)
-    mpoly(V, P.coifa_fibra(), 'epoxi', mirror=True, lw=lw * 0.3)      # acabamento 0,15 (rev. 1.3: sem fibra; casca e espiga numa peca so)
-    mpoly(V, bossa_pino(), 'petg', mirror=True, lw=lw)
-    for k in range(2):
-        xa = X_ANT + k * T.T_COMP
-        mpoly(V, [(xa, T.D_ANT_COIFA / 2), (xa + T.T_COMP, T.D_ANT_COIFA / 2), (xa + T.T_COMP, 0), (xa, 0)], 'comp', mirror=True, lw=lw)
-    for pg in P.grampo_u(X_ANT + T_ANT, +1):
-        mpoly(V, pg, 'aco', lw=lw * 0.7, z=4)
-    # porcas do grampo U (face da frente da antepara)
-    for s in (1, -1):
-        V.rect(X_ANT - 6, s * 15.5 - 4.5, X_ANT, s * 15.5 + 4.5, fc=MAT['aco']['fc'], ec=MAT['aco']['ec'], lw=lw * 0.6, z=4)
-        V.rect(X_ANT - 9, s * 15.5 - 2.5, X_ANT - 6, s * 15.5 + 2.5, fc=MAT['aco']['fc'], ec=MAT['aco']['ec'], lw=lw * 0.6, z=4)
-    if rebatidos:
-        # bossa + inserto + parafuso M4 rebatidos (r 29)
-        for s in (1, -1):
-            mpoly(V, [(x, s * y) for x, y in bossa_m4()], 'petg', lw=lw * 0.7, ls=(0, (2, 1)))
-            V.rect(X_ESP1 - 6, s * (M.R_PARAF_ANTEPARA - 2.5), X_ESP1, s * (M.R_PARAF_ANTEPARA + 2.5), fc=MAT['latao']['fc'], ec=MAT['latao']['ec'], lw=lw * 0.5, z=4)
-            V.rect(X_ESP1 - 9, s * (M.R_PARAF_ANTEPARA - 1.7), X_ANT + T_ANT, s * (M.R_PARAF_ANTEPARA + 1.7), fc=MAT['aco']['fc'], ec=MAT['aco']['ec'], lw=lw * 0.5, z=5)
-            V.rect(X_ANT + T_ANT, s * (M.R_PARAF_ANTEPARA - 3.5), X_ANT + T_ANT + 2.2, s * (M.R_PARAF_ANTEPARA + 3.5), fc=MAT['aco']['fc'], ec=MAT['aco']['ec'], lw=lw * 0.5, z=5)
-    # nervuras do servo (atras do plano, tracejadas)
-    V.rect(M.X_ORELHA - M.L_NERVURA, -11, M.X_ORELHA, 11, fc='none', ec='0.25', lw=lw * 0.7, ls=(0, (2.5, 1.5)), z=3)
-    # servo (comprado: sem hachura), cortado no meio da largura
-    Sv = M.SERVO
-    V.rect(M.X_SERVO_FUNDO, -Sv['W'] / 2, M.X_SERVO_TOPO, Sv['W'] / 2, fc=COR['servo']['fc'], ec=COR['servo']['ec'], lw=lw, z=4)
-    # orelhas vistas (atras do plano): faixa
-    V.rect(M.X_ORELHA, -Sv['W'] / 2 + 1, M.X_ORELHA + Sv['T_ORELHA'], Sv['W'] / 2 - 1, fc='#7d828a', ec=COR['servo']['ec'], lw=lw * 0.5, z=5)
-    # cubo do chifre e bracos (vistos de lado)
-    V.rect(M.X_SERVO_TOPO, -4, M.X_TRAVA - 2.5, 4, fc=COR['chifre']['fc'], ec=COR['chifre']['ec'], lw=lw * 0.6, z=5)
-    V.rect(M.X_TRAVA - 2.5, -4, M.X_TRAVA, 4, fc=COR['chifre']['fc'], ec=COR['chifre']['ec'], lw=lw * 0.6, z=5)
-    r = M.trava(M.GIRO if destravado else 0)
-    for g, s in ((r['g1'], 1), (r['g2'], -1)):
-        # vareta (projecao no plano): do chifre ao gancho do pino
-        V.line([M.X_TRAVA + 0.75, M.X_TRAVA + 0.75], [0, g[1]], lw=1.0, c='#2a2f38', zorder=6)
-    for s, ponta in ((1, r['ponta1']), (-1, r['ponta2'])):
-        mpoly(V, pino(ponta, s=s), 'aco', lw=lw * 0.6, z=7)
-    if carga:
-        V.rect(M.X_CARGA, -T.D_CARGA_MAX / 2, M.X_CARGA + M.L_CARGA, T.D_CARGA_MAX / 2, fc='none', ec='0.3', lw=lw * 0.7, ls=(0, (3, 2)), z=3)
-    if cabo:
-        # cabo do servo: do servo, pela antepara (300 graus, rebatido em cima) ao conector
-        V.line([M.X_SERVO_FUNDO + 4, M.X_SERVO_FUNDO + 4, X_ANT + T_ANT], [Sv['W'] / 2, 26.5, 26.5], lw=0.9, c=COR['cabo']['ec'], zorder=6)
-        V.rect(X_ANT + T_ANT, 23, X_ANT + T_ANT + 10, 30, fc=COR['conector']['fc'], ec='k', lw=lw * 0.6, z=6)
-        V.rect(X_ANT + T_ANT + 10, 23, X_ANT + T_ANT + 20, 30, fc='#555555', ec='k', lw=lw * 0.6, z=6)
+# ---------------- coifa em 2 pecas + trava rev. 4 ----------------
+from trava import desenha_coifa_trava
 
 def desenha_tubo(V, x0, x1, lw=0.35):
     mpoly(V, P.tubo(x0, x1), 'fibra', mirror=True, lw=lw)

@@ -1,0 +1,61 @@
+FOGUETE TEIU - MOLAS DE EJECAO PARA COMPRAR PRONTAS (19/12/2026)
+================================================================
+
+O que a mola precisa ter (recuperacao rev. 2):
+- Diametro externo ate ~68 mm (cabe na saia do pistao, ID 70,5, dentro do tubo ID 75,1).
+- Diametro interno de pelo menos ~52 mm: o grampo U e as porcas borboleta das barras M5
+  (r ate 25,6 mm) ficam dentro da mola, em cima da tampa da baia.
+- Armada com 40 a 50 mm de altura, empurrando 120 a 210 N, guardando 5 a 9 J
+  (separacao de ~3,5 a 5 m/s; o projeto rev. 2 da 160 N e 8 J).
+- Forca armada ate ~210 N para o servo MG996R segurar a trava com folga (FS >= 1,5).
+
+Conta usada: k*curso = forca, E = k*curso^2/2, v = raiz(2E/0,73 kg). Script: candidatas.py.
+
+----------------------------------------------------------------------------------------------
+Opcao                          d    Dext  Dint  L0   k N/mm  armada  forca  energia  v ideal  massa
+----------------------------------------------------------------------------------------------
+Projeto rev. 2 (sob medida)    3,5  63,5  56,5  140  1,60    40      160 N  8,0 J    4,7 m/s   90 g
+1 AliExpress 65Mn 3,5x60x150   3,5  60    53    150  ?       45      ?      ?        ?       ~100-155 g
+2 Lee Spring LP 148ZG 06S316   3,76 60,3  52,8  127  1,49    40      130 N  5,6 J    3,9 m/s  132 g
+3 Gutekunst D-313B             3,6  60    52,8  122  2,73    45      210 N  8,1 J    4,7 m/s   78 g
+  (inox VD-313B)               3,6  60    52,8  122  2,34    40      192 N  7,9 J    4,6 m/s   78 g
+----------------------------------------------------------------------------------------------
+
+1) AliExpress - Ustinian-xhb Store, "Mola de Compressao 65Mn, 3.5/4.0mm, 25-70mm"
+   https://pt.aliexpress.com/item/1005006157731503.html
+   Escolher: Comprimento 150mm, Diametro do fio 3.5mm, Diametro externo 60mm.
+   Preco visto em 19/12: R$ 59,29 + frete R$ 45,22 + ~R$ 12 de imposto = ~R$ 117. Entrega 4 a 12/jan.
+   Problema: o anuncio nao diz quantas espiras tem, entao a rigidez e desconhecida.
+     passo 25 mm (~6 espiras): ~150 N e ~8 J armada a 45 -> serve
+     passo 20 mm (~7 espiras): ~120 N e ~6 J            -> serve
+     passo 15 mm (~10 espiras): ~90 N e ~4,7 J, e fica solida perto de 40 mm -> fraca
+   Antes de comprar: perguntar ao vendedor quantas espiras tem a 3,5 x 60 x 150.
+   Ao chegar: apertar a mola ate 45 mm em cima de uma balanca. Precisa marcar entre 12 e 21 kg.
+
+2) Lee Spring LP 148ZG 06S316 (serie Lite Pressure, inox 316, pontas esquadradas, nao retificadas)
+   https://www.leespring.com/product/compression-spring-lp148zg06s316-stainless-steel-type-316
+   US$ 33,76 a unidade, em estoque. Vende online para qualquer pessoa; frete e imposto para o Brasil
+   nao conferidos (nada foi posto no carrinho).
+   Dados do fabricante: k 8,5 lb/in = 1,49 N/mm, altura solida 35,3 mm, 6,39 espiras ativas, 136 N na solida.
+   Armada a 40 mm (igual ao projeto): 130 N, 5,6 J. Energia menor, mas dentro da faixa; alivia o servo (FS 2,4).
+
+3) Gutekunst D-313B (aco EN 10270-1, pontas fechadas e retificadas) ou VD-313B (inox)
+   https://www.federnshop.com/en/products/compression_springs/d-313b.html
+   12,71 EUR a unidade. ATENCAO: o site avisa "No sales to private individuals" (so vende para empresa,
+   escola ou universidade). Melhor encaixe tecnico e a mais leve (-12 g), mas a forca armada e maior:
+   210 N a 45 mm, servo com FS 1,5.
+
+4) Se nada disso der certo: mola igual a do projeto, sob encomenda de quem fabrica (comprada pronta):
+   https://www.mercadolivre.com.br/mola-de-compressao-sob-medida-informe-medidas-para-cotacao/up/MLBU6089545873
+   Pedir: arame 3,5 mm de aco mola (corda de piano), diametro externo 63,5, comprimento livre 140,
+   4,3 espiras ativas (6,3 no total), pontas fechadas e retificadas.
+
+Mercado Livre (buscas feitas): so aparecem molas finas (ate ~50 mm de diametro, interno < 46) ou duras demais
+(arame 5 a 8 mm). A "3,5 x 50 x 100" (R$ 120, 3 un) tem diametro interno 43 e bate nas porcas borboleta.
+
+O que muda no projeto (vale para as opcoes 1 a 3, todas com ~60 mm de diametro):
+- Assento da mola: diametro interno 56 -> 52 (a espira de 60 mm apoia inteira); garras para diametro 60.
+- Pistao: garras para diametro 60; saia e furo do cordao continuam.
+- Altura armada: 40 mm (Lee) ou 45 mm (Gutekunst; pistao armado 5 mm mais a frente, pinos de armar em x 555).
+- Posicao do pistao com a mola solta: x 463 (Lee) ou x 468 (Gutekunst); era x 450.
+- Massa: Lee +42 g, Gutekunst -12 g, AliExpress +13 a +65 g.

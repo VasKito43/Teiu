@@ -1,5 +1,5 @@
-Foguete Teiú - recuperação com mola (rev. 3, 20/12/2026)
-Base: estrutura rev. 1.1 (20/12/2026), que já inclui a recuperação rev. 2.
+Foguete Teiú - recuperação com mola (rev. 4, 29/12/2026)
+Base: estrutura rev. 1.6 (29/12/2026). Na rev. 4 mudaram a trava e a coifa; a mola, o pistão e o assento são os da rev. 3.
 Estações x em mm da ponta da coifa.
 
 O QUE MUDOU NA REV. 3
@@ -26,34 +26,38 @@ MOLA (aço mola 65Mn, G = 78,5 GPa)
   F armada 162 N | tensão 610 MPa (39% de Sut ~1570, estimado) | no sólido 185 N, 696 MPa (44%)
   energia armada 0,5 k s^2 = 8,9 J | passo 28,6 | arame 1286 mm | massa ~97 g | L0/D 2,56 (estável)
   Aceitar na chegada: L0 150 ± 3, De ≤ 63, interno ≥ 54, força a 40 mm entre 130 N (7 J) e 195 N (servo com FS 1,5).
-Separação: coifa + pacote 1,16 kg contra corpo 2,01 kg (massa reduzida 0,73 kg):
-  v = raiz(2E/mu) = 4,9 m/s sem perdas; ~4 m/s com perdas.
+Separação: coifa + pacote 1,27 kg contra corpo 1,96 kg (massa reduzida 0,77 kg):
+  v = raiz(2E/mu) = 4,8 m/s sem perdas; ~4 m/s com perdas.
 
-ESTAÇÕES (rev. 3)
-  servo 219,2-256 | nervuras 236-246 | trava x 262 (0° e 180°) | espiga 230-278 | antepara da coifa 278-290 (2 x 6)
+ESTAÇÕES (rev. 4)
+  carga útil 144-211 | liberador 211-278 (espiga 250-278) | servo 219,5-258, orelhas em 248 | trava x 262 (0° e 180°) | disco até 264 | antepara da coifa 278-290 (2 x 6)
   grampo U da coifa 290-320 | pacote 294-565 | pistão armado: fundo 547-550, saia até 580 | pistão livre: fundo em 440
   assento 590-594 | tampa 594-606 | pinos de armar x 560 | furo de ventilação x 445
   baia de eletrônica 606-756 | luva 600-756 | anel de empuxo 756-774
 
-TRAVA (servo MG996R, 9,4 kg·cm a 4,8 V) - sem mudança de geometria
-  carga: 162 N da mola + ~10 N de inércia = 172 N nos 2 pinos
-  atrito 0,3 -> torque 5,3 kg·cm; FS 1,8 com o MG996R a 4,8 V
+TRAVA REV. 4 (servo DS3235, disco 25T ø20 com 2 bielas de 15,0 mm)
+  carga: 162 N da mola + ~10 N de inércia = 172 N nos 2 pinos (86 N em cada um); com a mola mais forte aceita, 205 N
+  giro 35°: recuos 3,0 mm (pino de 0°) e 2,1 mm (180°); cada pino sai do tubo com 0,75 mm, aos 18° e aos 20°
+  atrito 0,3 -> torque 6,0 kg·cm com 172 N e 7,1 com 205 N; folga de 3,2 vezes na versão de 23 kg·cm a 5 V
+  força para puxar o pino reto: 53 N com 172 N, 63 N com 205 N. Conta completa em Calculo_forca_do_pino_rev4
+  com atrito 0,3, o pino de 0° emperra a partir de 40°: não girar além de 35°
+  a trava da rev. 3 (MG996R, varetas) emperrava com atrito a partir de 0,22
 
 AMARRAÇÃO DA COIFA
-  grampo U M5 inox -> antepara de compensado 2 x 6 -> 4 M4x20 em insertos de latão na espiga -> espiga colada na coifa.
+  grampo U M5 inox -> antepara de compensado 2 x 6 -> 4 M4x20 em insertos de latão no liberador -> a carga útil e a casca, com 4 M3 cada.
   Confirmar no teste em solo de 30 kg (folha 4).
 
 MASSAS (g)
   rev. 3 contra a rev. 2: mola 7,5; assento -1,5 -> 6,0
+  rev. 4 contra a rev. 3: coifa em 2 peças +36,7; insertos e parafusos M3 +7,6; servo +10,0; disco, bielas e pinos +5,0 -> +59,3
 
-OPENROCKET 24.12 (Teiu-recuperacao-rev3.ork = Teiu-estrutura-rev1.1.ork com a mola e o assento novos)
-  sem motor 2,388 kg, CG 538 | lançamento 3,783 kg, CG 699 | fim da queima 3,215 kg, CG 650 | CP 900 (M 0,3)
-  estabilidade 2,62 cal (lançamento) / 3,25 cal (fim da queima)   [estrutura rev. 1.1 sem a troca: 2,61 / 3,24, apogeu 1.081 m]
+OPENROCKET 23.09 (01_estrutura/Teiu-estrutura-rev1.6.ork, motor I360-E rev. 10; média de 3 rodadas)
+  sem motor 2,488 kg, CG 527 | lançamento 3,673 kg, CG 678 | fim da queima 3,138 kg, CG 624 | CP 900 (M 0,3)
+  estabilidade 2,88 cal (lançamento) / 3,58 cal (fim da queima)   [estrutura rev. 1.5, no mesmo dia: 2,79 / 3,49, apogeu 1.047 m]
   simulações (trilho a 5°, rajadas aleatórias de 10%: o caso conservador varia ~±15 m entre rodadas)
-    A nominal, trilho 2 m:     apogeu 1.077 m em 14,8 s | trilho 19,9 m/s | abertura 19,8 m/s | pouso 214 s, deriva 97 m | estab. mín. 2,39
-    A conservador, trilho 2 m: apogeu   890 m em 13,7 s | trilho 18,8 m/s | abertura 24,1 m/s | pouso 178 s, deriva 457 m | estab. mín. 1,97
-    B nominal (drogue + principal a 200 m): apogeu 1.076 m | drogue 23,5 m/s | principal abre a 23,5 m/s | pouso 90 s, deriva 197 m | estab. mín. 2,36
-    B conservador:             apogeu   894 m | principal abre a 23,9 m/s | pouso 81 s, deriva 63 m | estab. mín. 2,04
-    A nominal, trilho 4 m:     apogeu 1.081 m | saída do trilho 28,4 m/s
-    A conservador, trilho 4 m: apogeu   896 m | saída do trilho 26,8 m/s
-  descida vertical sob o principal: 5,3 m/s (config. A), 5,2 m/s (config. B); sob o drogue 23,6 m/s.
+    A nominal, trilho 2 m:     apogeu 1.025 m em 14,6 s | trilho 18,8 m/s | abertura 19,6 m/s | pouso 206 s, deriva 93 m | estab. mín. 2,51
+    A conservador, trilho 2 m: apogeu   835 m em 13,3 s | trilho 17,7 m/s | abertura 25,8 m/s | pouso 170 s, deriva 414 m | estab. mín. 1,95
+    A nominal, trilho 4 m:     apogeu 1.027 m | saída do trilho 26,9 m/s
+    A conservador, trilho 4 m: apogeu   843 m | saída do trilho 25,4 m/s
+  descida vertical sob o principal: 5,3 m/s.
+  O .ork da recuperação rev. 3 (com a curva antiga do motor) e as simulações dela estão em 99_versoes_antigas.

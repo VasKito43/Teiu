@@ -36,7 +36,7 @@ class Sheet:
         ax.plot([x0 + 120, x0 + 120], [y0, y0 + 22], lw=0.5, c='k')
         self.text(x0 + 3, y0 + 28, title, 4.0, weight='bold', va='center')
         self.text(x0 + 3, y0 + 16.5, subtitle, 2.6, va='center')
-        self.text(x0 + 3, y0 + 5.5, 'Foguete Teiú - recuperação com mola - rev. 3 - 20/12/2026', 2.2, va='center')
+        self.text(x0 + 3, y0 + 5.5, 'Foguete Teiú - recuperação com mola - rev. 4 - 29/12/2026', 2.2, va='center')
         self.text(x0 + 123, y0 + 16.5, f'Escala {scale_txt}', 2.6, va='center')
         self.text(x0 + 123, y0 + 5.5, f'Folha {sheet_no}/{n_sheets}   A3   cotas em mm', 2.4, va='center')
 

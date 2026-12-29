@@ -1,8 +1,8 @@
 # Carenagem do Teiú: passo a passo de fabricação
 
-A carenagem do Teiú sai em três partes, nesta ordem: os dois cilindros de fibra, a fixação das aletas e a cauda, que é impressa. As medidas são as do desenho da estrutura rev. 1.5. A coifa não entra aqui, porque é inteira impressa em 3D (folha 3 do desenho e `Coifa_discos_e_insertos.pdf`).
+A carenagem do Teiú sai em três partes, nesta ordem: os dois cilindros de fibra, a fixação das aletas e a cauda, que é impressa. As medidas são as do desenho da estrutura rev. 1.6. A coifa não entra aqui, porque é impressa em 3D, em 2 peças (folha 3 do desenho e `Coifa_discos_e_insertos.pdf`).
 
-> **Situação em 27/12/2026:** a parte 3 foi reescrita, porque a cauda deixou de ser de fibra e passou a ser impressa em 3D e descartável. O texto ainda não foi testado na prática. As folhas citadas são as de `Desenho_tecnico_estrutura_Teiu_rev1.5.pdf`, e os arquivos de corte estão na pasta `dxf`. A pintura escolhida está em `08_imagens_e_pintura`.
+> **Situação em 27/12/2026:** a parte 3 foi reescrita, porque a cauda deixou de ser de fibra e passou a ser impressa em 3D e descartável. O texto ainda não foi testado na prática. As folhas citadas são as de `Desenho_tecnico_estrutura_Teiu_rev1.6.pdf`, e os arquivos de corte estão na pasta `dxf`. A pintura escolhida está em `08_imagens_e_pintura`.
 
 ## Antes de começar
 
@@ -365,7 +365,7 @@ Pese cada peça pronta e anote. Os valores da tabela são de cálculo, e a simul
 
 ## Fontes
 
-- Medidas, furos e tolerâncias: desenho técnico da estrutura do Teiú, rev. 1.5, de 27/12/2026, folhas 4, 6, 7 e 8.
+- Medidas, furos e tolerâncias: desenho técnico da estrutura do Teiú, rev. 1.6, de 29/12/2026, folhas 4, 6, 7 e 8.
 - Colagem sobre epóxi ainda pegajoso, limpeza e lixa 80: [manual da West System](https://aircraftspruce.com/catalog/pdf/WestSystemManual.pdf).
 - Tempo de cura do epóxi: [ficha West System 105/206](https://www.westsystem.com/app/uploads/2026/08/WEST-SYSTEM-105-Epoxy-Resin-with-206-Slow-Hardener-Rev-2.pdf) e [folheto Araldite LY 1564](https://www.maxepoxi.com.br/pdf/araldite_ly1564_2954_2963.pdf). São resinas parecidas com a do kit, não a mesma. Vale sempre o rótulo do kit.
 - Tubos de fibra sobre molde: [artigo da NAR](https://thisistheoldsite.nar.org/?p=817).

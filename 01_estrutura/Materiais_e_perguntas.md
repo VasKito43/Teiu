@@ -22,7 +22,7 @@ Não para este foguete. Custa uns R$ 325 a mais e bloqueia rádio, o que atrapal
 
 ## A impressão aguenta?
 
-Margens calculadas com PETG comum, que é mais fraco que o PETG-CF usado. São da espiga antiga, colada na coifa com fibra. As contas da coifa inteira estão em `Estrutura_rev1.5.md`:
+Margens calculadas com PETG comum, que é mais fraco que o PETG-CF usado. São da espiga antiga, colada na coifa com fibra. As contas da coifa em 2 peças estão em `Estrutura_rev1.6.md`:
 
 | Ponto | Margem |
 | --- | --- |
@@ -57,6 +57,10 @@ Uma montada e ao menos uma reserva. O silicone e o forro pedem 24 horas cada um,
 
 Na velocidade em que o Teiú voa, a fibra ajuda pouco na coifa. Com parede de 2 mm em PETG-CF, some uma laminação e uma colagem, por uns 30 g e 10 m de apogeu. O risco que sobra é rachar entre camadas ao cair em chão duro.
 
+## Por que a coifa tem 2 peças?
+
+Para pôr e tirar a carga útil com o servo montado. Na peça única, a carga entrava por trás, antes do servo, e para mexer nela era preciso desmontar a trava. Agora a casca sai com 4 parafusos M3, e a carga fica presa no liberador. Somando as duas peças, os parafusos e a trava nova, são 59 g a mais e uns 20 m a menos de apogeu.
+
 ## Por que não parafuso de cabeça chata rente ao tubo?
 
 O ganho é menor que 10 m de apogeu. A parede do tubo tem 0,95 mm, menos que a altura da cabeça, então o escareado cortaria a parede toda. Para a versão da LASC, dá para somar 2 camadas de fibra só nas linhas de parafuso.
@@ -69,7 +73,12 @@ No cálculo, sem vento e com trilho de 4 m: sem guia, 1.105 m; com botões redon
 
 | Onde | Parafuso | Qtd |
 | --- | --- | --- |
-| Antepara da coifa | M4×20 abaulado | 4 |
+| Casca no liberador, x 240 | M3×8 escareado, em inserto M3 | 4 |
+| Carga útil no liberador | M3×8, em inserto M3 | 4 |
+| Antepara no liberador | M4×20 abaulado | 4 |
+| Orelhas do servo | M2,5×10 | 4 |
+| Bielas no disco do servo | M2×5, aço 12.9 | 2 |
+| Bielas nos pinos | M2×10, aço 12.9, com porca autotravante | 2 |
 | Tubo superior na luva, x 665 | M4×6 abaulado | 4 (3 se o botão D5 ocupar um) |
 | Anel traseiro no tubo, x 1122 | M4×8 abaulado, porca cativa | 3 |
 | Pilha de discos quentes | M3×35, r 32, a 0°, 120° e 240°; o forro da cauda tem recorte em cada cabeça | 3 |

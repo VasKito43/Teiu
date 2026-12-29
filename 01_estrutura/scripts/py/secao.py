@@ -60,7 +60,7 @@ def desenha_cauda(V, lw=0.35):
     mpoly(V, [(x, -r) for x, r in P.cauda_forro()], 'ceramico', lw=lw * 0.5)
 
 def corte(V, motor=True, rec=True, elet=True, lw=0.35, aletas=True, detalhe=True):
-    # coifa com a trava do servo (rec. rev. 2) e antepara de compensado
+    # coifa em 2 pecas com a trava rev. 4 (trava.py) e antepara de compensado
     PM.desenha_coifa_trava(V, lw=lw, carga=True, rebatidos=detalhe, cabo=detalhe)
     # tubos, anel de chaves, luva
     for x0, x1 in ((T.X_TUBO_SUP, T.X_BANDA), (T.X_TUBO_INF, T.X_TUBO_INF_FIM)):

@@ -1,18 +1,19 @@
 """Folha 1: arranjo geral da recuperacao com mola (visao geral 1:5 + corte 1:1 em duas linhas + lista de pecas)."""
 import math
+import caminho
 import teiu as T, parts as P, mola as M, pecas_mola as PM
 from drawlib import Sheet, View, MAT, mpoly, legend, notes
 from secao import corte
 
-RODAPE = 'Foguete Teiú - recuperação com mola - rev. 3 - 20/12/2026'
+RODAPE = 'Foguete Teiú - recuperação com mola - rev. 4 - 29/12/2026'
 N_FOLHAS = 5
 
 ITENS = [  # n, texto da legenda
-    (1, 'Coifa: casca PETG-CF 1,2 + 1 camada de fibra (folha 3 da estrutura)'),
-    (2, 'Carga útil 0,5 kg (modelo; tracejada)'),
-    (3, f'Espiga PETG-CF ø74,8/ø68,8 × {T.L_ESPIGA:.0f} ({T.X_ESP_FIM - 250:.0f} no tubo), nervuras, bossas'),
-    (4, 'Servo MG996R (≥ 9 kg·cm), eixo para trás, na base da coifa'),
-    (5, 'Chifre duplo + 2 varetas de aço ø1,5 (corda de piano)'),
+    (1, 'Casca da coifa, PETG-CF 2,0 mm; sai com 4 M3 (folha 3 da estrutura)'),
+    (2, 'Carga útil 0,5 kg (modelo; tracejada), 4 M3 na base do 3'),
+    (3, f'Liberador PETG-CF: espiga ø74,8 ({T.X_ESP_FIM - 250:.0f} no tubo), guias, base da carga'),
+    (4, 'Servo DS3235, eixo para trás, no liberador (folha 2)'),
+    (5, 'Disco 25T ø20 + 2 bielas de alumínio (folha 2)'),
     (6, f'Pino de trava aço ø4 h8 × 20 (2x, 0° e 180°, x {M.X_TRAVA:.0f})'),
     (7, f'Antepara da coifa: 2 discos de compensado naval 6 mm, x {T.X_ANT_COIFA:.0f}-{T.X_BAIA_REC:.0f}'),
     (8, 'M4x20 ISO 7380 + inserto M4 de latão (4x, rebatidos)'),
@@ -30,7 +31,7 @@ ITENS = [  # n, texto da legenda
     (20, 'Grampo U M5 da tampa (ancoragem do cordão)'),
     (21, 'Porca borboleta + contraporca M5 (2x, 90°/270°, tracejadas)'),
     (22, 'Tampa da baia: 2 discos de compensado naval 6 mm (ø74,8 / ø70,6)'),
-    (23, f'Luva da baia de eletrônica PETG-CF, {T.X_LUVA:.0f}-{T.X_LUVA_FIM:.0f} (estrutura rev. 1)'),
+    (23, f'Luva da baia de eletrônica PETG-CF, {T.X_LUVA:.0f}-{T.X_LUVA_FIM:.0f} (estrutura rev. 1.6)'),
     (24, 'Cabo do servo, 3 vias, junto da parede a 315° (rebatido)'),
     (25, f'Pino de armar ø4 (2x, 0°/180°, x {M.X_PINO_ARMAR:.0f}): sai antes do voo'),
     (26, f'Furo de ventilação ø2,5 em x {M.X_FURO_VENT:.0f} (90°, fora do plano)'),
@@ -77,8 +78,6 @@ def folha1(pdf, png):
     s = 0.2
     V0 = View(S, 30, 264.5, s)
     corte(V0, rec=False, elet=True, lw=0.25, aletas=False)
-    V0.rect(T.X_ESPIGA - 2, -37.5, T.X_BAIA_REC + 1, 37.5, fc='white', ec='none', z=3)
-    V0.rect(T.X_ESPIGA, -45, T.X_BAIA_REC, -37.4, fc='white', ec='none', z=3)
     corte_mola(V0, lw=0.2, detalhe=False)
     S.text(15, 274.8, 'VISÃO GERAL (1:5, sem aletas)', 2.4, weight='bold')
     # cotas das baias na visao geral (em cima)
@@ -103,7 +102,7 @@ def folha1(pdf, png):
     yA = VA.Y(-T.R_EXT) - 6
     S.dim_h(VA.X(250), VA.X(M.X_TRAVA), VA.Y(-T.R_EXT), VA.Y(-T.R_EXT), yA, f'{M.X_TRAVA - 250:.0f}', h=2.0)
     S.dim_h(VA.X(M.X_TRAVA), VA.X(T.X_BAIA_REC), VA.Y(-T.R_EXT), VA.Y(-4), yA, f'{T.X_BAIA_REC - M.X_TRAVA:.0f}', h=2.0)
-    S.dim_h(VA.X(T.X_ESPIGA), VA.X(T.X_ESP_FIM), VA.Y(-T.R_EXT), VA.Y(-T.R_EXT), yA - 8, f'espiga {T.L_ESPIGA:.0f} ({T.X_ESP_FIM - 250:.0f} no tubo)', h=2.0)
+    S.dim_h(VA.X(T.X_BASE_CARGA), VA.X(T.X_ESP_FIM), VA.Y(-T.R_EXT), VA.Y(-T.R_EXT), yA - 8, f'liberador {T.X_ESP_FIM - T.X_BASE_CARGA:.0f} ({T.X_ESP_FIM - 250:.0f} no tubo)', h=2.0)
     xp0 = M.X_PISTAO_ARM - M.T_PISTAO
     S.dim_h(VA.X(T.X_BAIA_REC), VA.X(XA1), VA.Y(-4), None, yA - 8, f'pacote {xp0 - T.X_BAIA_REC:.0f} até o pistão (continua na linha B)', h=2.0)
     for xx, lab in ((250, 'x 250'), (M.X_TRAVA, f'{M.X_TRAVA:.0f}'), (T.X_BAIA_REC, f'{T.X_BAIA_REC:.0f}')):
@@ -149,7 +148,7 @@ def folha1(pdf, png):
         for (X, Y, n), xb in zip(pts, xs):
             S.balloon(X, Y, xb, yb, n)
     d, ds = M.DX, M.X_TRAVA - 310
-    baloes(VA, [(212, 37.0, 1), (204, 14, 2), (276, 35.9, 3), (285 + ds, 4, 4), (307 + ds, 3, 5), (310 + ds, 36.5, 6), (322 + d, 29, 8), (328 + d, 34, 7),
+    baloes(VA, [(206, 35.8, 1), (204, 14, 2), (276, 35.9, 3), (285 + ds, 4, 4), (263, 8, 5), (310 + ds, 36.5, 6), (322 + d, 29, 8), (328 + d, 34, 7),
                 (340 + d, 27, 10), (356 + d, 10, 9), (368 + d, 30, 13), (420 + d, 38.0, 11), (440 + d, 25, 14)], VA.Y(T.R_EXT) + 8.5)
     baloes(VA, [(339 + d, -22, 12)], VA.Y(-T.R_EXT) - 4, xmin=60)
     baloes(VB, [(M.X_FURO_VENT, 38.1, 26), (540 + d, 30, 15), (560 + d, 36.6, 24), (578 + d, 5, 16), (600 + d, 41, 25), (612 + d, 36.5, 17), (614 + d, 13.5, 20),
@@ -164,7 +163,7 @@ def folha1(pdf, png):
         S.text(xl + 2.4, y, str(n), 1.9, ha='center', va='center')
         S.text(xl + 6, y, t, 1.95, va='center')
         y -= 5.0
-    y = legend(S, xl, y - 3, ['fibra', 'petg', 'al', 'aco', 'comp', 'latao', 'nailon'], cols=2, colw=60, rowh=4.6, h=1.95,
+    y = legend(S, xl, y - 3, ['fibra', 'casca', 'petg', 'al', 'aco', 'comp', 'latao', 'nailon'], cols=2, colw=60, rowh=4.6, h=1.95,
                title='Materiais (cor e hachura)')
     for i, (k, nome) in enumerate((('servo', 'servo (comprado)'), ('mola', 'mola (arame cortado)'), ('main', 'principal'), ('cord', 'cordão'), ('drogue', 'drogue'), ('cabo', 'cabo do servo'))):
         cx = xl + (i % 2) * 60; cy = y - (i // 2) * 4.6
